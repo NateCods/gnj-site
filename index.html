@@ -232,10 +232,8 @@ section{position:relative;z-index:1}
   transition:background .35s var(--ease),backdrop-filter .35s var(--ease),border-color .35s var(--ease),opacity .2s var(--ease);
   border-bottom:1px solid transparent;
 }
-/* Popup Calendly ouvert : nav masquée pour ne pas couvrir le widget (mobile) */
-body.calendly-open .nav{opacity:0;pointer-events:none}
-/* Filet de sécurité : l'overlay Calendly passe au-dessus de tout élément du site */
-.calendly-overlay{z-index:10000 !important}
+/* Formulaire de demande ouvert : nav masquée pour ne pas couvrir le modal (mobile) */
+body.form-open .nav{opacity:0;pointer-events:none}
 .nav.scrolled{
   background:rgba(10,10,11,.72);
   backdrop-filter:blur(18px) saturate(1.3);
@@ -1696,9 +1694,116 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
   .tcard__frame .bframe__url{width:100%;padding:0 .6em;letter-spacing:0}
   .gweb__foot{flex-direction:column;align-items:center;text-align:center}
 }
+
+/* ============================================================
+   FORMULAIRES DE DEMANDE — modal glass par service
+   Même mécanique que .rmodal : <dialog> natif, X / Esc / clic fond, scroll lock, nav masquée.
+   ============================================================ */
+.lform{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:transparent;color:#fff;overflow:hidden}
+.lform:not([open]){display:none}
+.lform::backdrop{background:transparent}
+.lform[open]{animation:vmodalIn .3s var(--ease)}
+.lform__scrim{position:absolute;inset:0;background:rgba(6,6,8,.76);
+  -webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2)}
+.lform__scrim::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 70% 30%,rgba(24,119,242,.18),transparent 70%)}
+.lform__scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:grid;place-items:center;padding:clamp(4.5rem,8vw,5.5rem) var(--pad) clamp(2rem,5vw,4rem)}
+.lform__panel{position:relative;width:100%;max-width:640px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:var(--elev-blue-hi),0 60px 140px -60px rgba(24,119,242,.5)}
+.lform[open] .lform__panel{animation:rmodalIn .55s cubic-bezier(.16,1,.3,1)}
+.lform__body{padding:clamp(1.6rem,4vw,2.6rem) clamp(1.3rem,4vw,2.6rem) 0}
+.lform__eyebrow{display:block;margin-bottom:.9rem}
+.lform__title{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.2vw,2.7rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.lform__sub{margin-top:.7rem;color:var(--muted);font-size:1rem;line-height:1.5}
+.lform__pick{display:inline-flex;align-items:center;gap:.5em;margin-top:1rem;padding:.5em .9em;border-radius:999px;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8EC5FF;
+  border:1px solid rgba(24,119,242,.55);background:rgba(24,119,242,.1);box-shadow:0 0 18px -6px rgba(24,119,242,.7)}
+.lform__pick[hidden]{display:none}
+.lform__form:has(.lform__foot[hidden]) .lform__body{padding-bottom:clamp(1.6rem,4vw,2.6rem)}
+.lform__fields{display:grid;gap:1.35rem;margin-top:1.8rem;border:0;min-width:0}
+.lf-field{display:grid;gap:.55rem;min-width:0;border:0}
+.lform.is-anim .lf-field{animation:lfIn .55s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms + 80ms)}
+@keyframes lfIn{from{opacity:0;transform:translateY(14px)}}
+.lf-label{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);padding:0}
+.lf-opt{color:var(--faint);letter-spacing:.06em;text-transform:none}
+.lf-input{width:100%;min-width:0;font:inherit;font-size:max(16px,1rem);line-height:1.4;color:#fff;
+  padding:.85em 1em;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease);-webkit-appearance:none;appearance:none}
+.lf-input::placeholder{color:rgba(255,255,255,.4)}
+textarea.lf-input{min-height:5.5em;resize:vertical}
+.lf-input:hover{border-color:rgba(255,255,255,.32)}
+.lf-input:focus{outline:none;border-color:var(--meta);background:rgba(24,119,242,.08);
+  box-shadow:0 0 0 3px rgba(24,119,242,.28),0 0 28px -6px rgba(24,119,242,.75)}
+.lf-input[aria-invalid="true"]{border-color:#FF6B6B}
+.lf-chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.lf-chip{position:relative}
+.lf-chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.lf-chip span{display:inline-flex;align-items:center;min-height:44px;padding:.6em 1.15em;border-radius:999px;cursor:pointer;
+  font-size:.95rem;line-height:1.25;color:rgba(255,255,255,.9);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);
+  transition:border-color .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.lf-chip:hover span{border-color:rgba(255,255,255,.4)}
+.lf-chip input:checked + span{color:#fff;border-color:var(--meta);background:rgba(24,119,242,.22);
+  box-shadow:0 0 0 1px var(--meta),0 0 24px -4px rgba(24,119,242,.85)}
+.lf-chip input:focus-visible + span{outline:2px solid #8EC5FF;outline-offset:3px}
+.lf-chip input:active + span{transform:scale(.97)}
+.lf-chips[aria-invalid="true"] .lf-chip span{border-color:rgba(255,107,107,.6)}
+.lf-err{font-size:.86rem;color:#FF8A8A;min-height:0}
+.lf-err:empty{display:none}
+.lf-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.lform__foot{position:relative;z-index:2;margin-top:1.8rem;padding:1.1rem clamp(1.3rem,4vw,2.6rem) clamp(1.3rem,3vw,2rem);
+  border-radius:0 0 24px 24px;background:linear-gradient(180deg,rgba(14,14,18,0),rgba(14,14,18,.92) 35%)}
+.lform__alert{margin-bottom:.9rem;padding:.85em 1em;border-radius:14px;font-size:.95rem;line-height:1.45;
+  color:#FFD0D0;background:rgba(255,80,80,.1);border:1px solid rgba(255,107,107,.45)}
+.lform__alert:empty{display:none}
+.lform__alert a{color:#fff;text-decoration:underline}
+.lform__submit{width:100%;justify-content:center;border:0;cursor:pointer;font-weight:500}
+.lform__submit[aria-busy="true"]{pointer-events:none;opacity:.85}
+.lform__spin{display:none;width:1em;height:1em;border-radius:50%;border:2px solid rgba(10,10,11,.25);border-top-color:var(--ink);animation:lfSpin .7s linear infinite}
+.lform__submit[aria-busy="true"] .lform__spin{display:inline-block}
+@keyframes lfSpin{to{transform:rotate(360deg)}}
+.lform__legal{margin-top:.75rem;text-align:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+/* Succès */
+.lform__done{padding:clamp(2.4rem,6vw,3.6rem) clamp(1.3rem,4vw,2.6rem);text-align:center;display:grid;justify-items:center;gap:1rem}
+.lform__done[hidden]{display:none}
+.lf-check{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(24,119,242,.16);
+  border:1px solid rgba(24,119,242,.7);box-shadow:0 0 50px -8px rgba(24,119,242,.9);animation:lfPop .6s cubic-bezier(.3,1.5,.5,1) both}
+.lf-check svg{width:42px;height:42px}
+.lf-check path{stroke-dasharray:30;stroke-dashoffset:30;animation:lfDraw .5s var(--ease) .35s forwards}
+@keyframes lfPop{from{transform:scale(.4);opacity:0}}
+@keyframes lfDraw{to{stroke-dashoffset:0}}
+.lform__done-title{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.02;letter-spacing:-.03em}
+.lform__done p{color:var(--muted);max-width:32ch}
+.lform__done .btn{margin-top:.6rem}
+.lform__close{position:absolute;z-index:3;top:max(1rem,env(safe-area-inset-top,0px));right:max(1rem,env(safe-area-inset-right,0px));
+  width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:#fff;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:background .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.lform__close svg{width:18px;height:18px}
+.lform__close:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);transform:rotate(90deg)}
+/* Cellulaire : feuille plein écran, envoi collé en bas, hauteur = viewport visible (clavier) */
+@media (max-width:768px){
+  .lform{height:var(--lf-vh,100%)}
+  .lform__scroll{display:block;padding:0}
+  .lform__panel{max-width:none;min-height:100%;border-radius:0;border:0;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,rgba(18,18,22,.9),rgba(10,10,11,.96));-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  .lform[open] .lform__panel{animation:lfSheet .45s cubic-bezier(.16,1,.3,1)}
+  .lform__body{flex:1;padding:max(4.6rem,calc(env(safe-area-inset-top,0px) + 4rem)) 16px 0}
+  .lform__foot{position:sticky;bottom:0;margin-top:1.4rem;padding:.9rem 16px max(1rem,env(safe-area-inset-bottom,0px));border-radius:0;
+    background:rgba(10,10,11,.94);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .lform__submit{font-size:.84rem;padding:1.1em 1.2em}
+  .lform__done{flex:1;align-content:center;padding-top:5rem}
+  .lform__close{top:max(.75rem,env(safe-area-inset-top,0px));right:max(.75rem,env(safe-area-inset-right,0px))}
+}
+@keyframes lfSheet{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .lform[open],.lform[open] .lform__panel,.lform.is-anim .lf-field,.lf-check{animation:none}
+  .lf-check path{animation:none;stroke-dashoffset:0}
+}
 </style>
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script>
 /* Intro : une fois par session — classe posée avant le rendu pour éviter tout flash */
 (function(){
@@ -1739,7 +1844,7 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
       <a class="vswitch__opt" href="#top" data-view-go="media" aria-current="page">Média</a>
       <a class="vswitch__opt" href="#web" data-view-go="web"><span class="vswitch__dot" aria-hidden="true"></span>Web</a>
     </nav>
-    <a class="btn btn--outline" href="#rdv" data-calendly="nav" data-calendly-web="gnj-web"><span class="nav__cta-long">Prendre </span>rendez-vous</a>
+    <a class="btn btn--outline" href="#rdv" data-form="general" data-source="nav" data-source-web="gnj-web">Parlez-nous<span class="nav__cta-long"> de votre projet</span></a>
   </div>
 </header>
 
@@ -1780,7 +1885,7 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
     </ul>
     <div class="hero__cta">
       <div class="magnet" id="heroMagnet">
-        <a class="btn btn--solid" href="#rdv" data-calendly="hero-cta" data-calendly-campaign="hero">Prendre rendez-vous →</a>
+        <a class="btn btn--solid" href="#rdv" data-form="pubs-meta" data-source="hero-cta">Avoir plus de clients →</a>
       </div>
     </div>
 
@@ -2002,7 +2107,7 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
     </ol>
 
     <div class="process__cta reveal">
-      <a class="btn btn--solid" href="#rdv" data-calendly="section-process">Prendre rendez-vous →</a>
+      <a class="btn btn--solid" href="#rdv" data-form="general" data-source="section-process">Parlez-nous de votre projet →</a>
     </div>
   </div>
 </section>
@@ -2059,7 +2164,7 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
     </ul>
 
     <div class="dev__cta reveal">
-      <a class="btn btn--solid" href="#rdv" data-calendly="section-dev">Parler de votre projet →</a>
+      <a class="btn btn--solid" href="#rdv" data-form="site-web" data-source="section-dev">Parler de votre projet →</a>
     </div>
     <p class="dev__next reveal"><a class="link-mono" href="#realisations">Voir ce qu'on a livré ↓</a></p>
   </div>
@@ -2165,7 +2270,7 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
         <p class="rmodal__desc" id="rmodalDesc"></p>
         <ul class="rmodal__list"></ul>
         <ul class="rmodal__chips" aria-label="Approche"></ul>
-        <button type="button" class="btn btn--solid rmodal__cta" data-calendly="" data-calendly-campaign="realisations">Un site de même pour ta business →</button>
+        <button type="button" class="btn btn--solid rmodal__cta" data-form="site-web" data-source="realisations">Un site de même pour ta business →</button>
       </div>
     </article>
   </div>
@@ -2274,7 +2379,7 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
     </ul>
 
     <div class="team__cta">
-      <a class="btn btn--solid" href="#rdv" data-calendly="section-equipe">Contactez l'équipe</a>
+      <a class="btn btn--solid" href="#rdv" data-form="general" data-source="section-equipe">Contactez l'équipe</a>
     </div>
   </div>
 </section>
@@ -2286,7 +2391,7 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
     <div class="cta-final">
       <h2 class="cta-final__title reveal">On s'en jase&nbsp;?</h2>
       <div class="cta-final__btn reveal">
-        <a class="btn btn--solid btn--xl" href="#rdv" data-calendly="cta-final">Prendre un appel →</a>
+        <a class="btn btn--solid btn--xl" href="#rdv" data-form="general" data-source="cta-final">Parlez-nous de votre projet →</a>
       </div>
     </div>
   </div>
@@ -2323,7 +2428,7 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
     </a>
     <nav class="footer__links" aria-label="Pied de page">
       <a href="#developpement">Développement web</a>
-      <a href="#rdv" data-calendly="footer">Prendre rendez-vous</a>
+      <a href="#rdv" data-form="general" data-source="footer">Parlez-nous de votre projet</a>
       <a href="mailto:contact@gnjmedia.ca">contact@gnjmedia.ca</a>
     </nav>
     <nav class="footer__social" aria-label="Réseaux sociaux GNJ Média">
@@ -2338,6 +2443,37 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
     <div class="footer__copy">© <span id="year">2026</span> GNJ MÉDIA · Québec, QC</div>
   </div>
 </footer>
+
+<!-- ====================== FORMULAIRE DE DEMANDE (modal, rempli par le script FORMULAIRES) ====================== -->
+<dialog class="lform" id="lform" aria-labelledby="lformTitle">
+  <div class="lform__scrim" aria-hidden="true"></div>
+  <div class="lform__scroll">
+    <div class="lform__panel">
+      <form class="lform__form" novalidate>
+        <div class="lform__body">
+          <p class="eyebrow eyebrow--meta lform__eyebrow"></p>
+          <h2 class="lform__title" id="lformTitle"></h2>
+          <p class="lform__sub"></p>
+          <p class="lform__pick" hidden></p>
+          <div class="lform__fields"></div>
+          <div class="lf-hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="site_internet" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <div class="lform__foot">
+          <p class="lform__alert" role="alert"></p>
+          <button type="submit" class="btn btn--solid lform__submit"><span class="lform__spin" aria-hidden="true"></span><span class="lform__submit-txt">Envoyer ma demande →</span></button>
+          <p class="lform__legal">Réponse en dedans de 24 h · Zéro spam</p>
+        </div>
+      </form>
+      <div class="lform__done" hidden>
+        <span class="lf-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#8EC5FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2 class="lform__done-title" tabindex="-1">Reçu!</h2>
+        <p>On te revient en dedans de 24&nbsp;h.</p>
+        <button type="button" class="btn btn--outline lform__ok">Fermer</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="lform__close" aria-label="Fermer le formulaire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</dialog>
 
 <script>
 (function(){
@@ -2412,42 +2548,6 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
   }
   onScroll();
   window.addEventListener("scroll", onScroll, {passive:true});
-
-  /* --- Calendly : nav masquée pendant que le popup est ouvert (fix mobile) --- */
-  var calendlyObserver = null;
-  function closeCalendlyState(){ document.body.classList.remove("calendly-open"); }
-  function watchCalendlyClose(){
-    // Filet de sécurité : si l'overlay disparaît du DOM sans message (X, clic hors popup)
-    if (calendlyObserver) return;
-    calendlyObserver = new MutationObserver(function(){
-      if (document.body.classList.contains("calendly-open") && !document.querySelector(".calendly-overlay")){
-        closeCalendlyState();
-      }
-    });
-    calendlyObserver.observe(document.body, {childList:true});
-  }
-  window.addEventListener("message", function(e){
-    if (e.data && e.data.event === "calendly.popup_closed") closeCalendlyState();
-  });
-  var CALENDLY_URL = "https://calendly.com/contact-gnjmedia/appel-decouverte-publicite-meta";
-  // Ouvre le popup avec des UTM (Calendly les enregistre sur chaque booking). Retourne false si ouvert.
-  window.openCalendly = function(content, campaign){
-    if (!window.Calendly) return true; // widget pas chargé : laisse suivre le lien #rdv
-    var url = CALENDLY_URL + "?utm_source=site&utm_campaign=" + encodeURIComponent(campaign || "site") +
-              (content ? "&utm_content=" + encodeURIComponent(content) : "");
-    document.body.classList.add("calendly-open");
-    Calendly.initPopupWidget({url:url});
-    watchCalendlyClose();
-    return false;
-  };
-  // Tous les CTA : [data-calendly="utm_content"] (+ data-calendly-campaign optionnel)
-  document.addEventListener("click", function(e){
-    var t = e.target.closest("[data-calendly]");
-    if (!t) return;
-    var opened = !window.openCalendly(t.getAttribute("data-calendly"), t.getAttribute("data-calendly-campaign"));
-    if (opened) e.preventDefault();
-    else if (t.tagName === "BUTTON"){ var rdv = document.getElementById("rdv"); if (rdv) rdv.scrollIntoView(); }
-  });
 
   /* --- Vidéos muettes (hero + process) : jouent seulement à l'écran — hors témoignages (son, clic requis).
          Reduced-motion : pas d'autoplay, contrôles natifs pour lancer au besoin. --- */
@@ -3021,7 +3121,7 @@ const REALISATIONS = [
     d.bullets.forEach((t) => { const li = document.createElement("li"); li.textContent = t; list.appendChild(li); });
     const chips = q(".rmodal__chips"); chips.textContent = "";
     d.chips.forEach((t) => { const li = document.createElement("li"); li.className = "chip"; li.textContent = t; chips.appendChild(li); });
-    cta.setAttribute("data-calendly", "realisation-" + d.slug);
+    cta.setAttribute("data-source", "realisation-" + d.slug);
 
     video.poster = "assets/img/realisations/" + d.slug + "-hero.jpg";
     video.src = "assets/video/realisations/" + d.slug + ".mp4";   // src posé seulement à l'ouverture
@@ -3057,7 +3157,7 @@ const REALISATIONS = [
   const isBackdrop = (t) => t === dlg || t.classList.contains("rmodal__scroll") || t.classList.contains("rmodal__scrim");
   dlg.addEventListener("pointerdown", (e) => { downOnBackdrop = isBackdrop(e.target); });
   dlg.addEventListener("click", (e) => { if (downOnBackdrop && isBackdrop(e.target)) closeModal(); downOnBackdrop = false; });
-  // CTA : on ferme d'abord le modal (top layer) ; le gestionnaire global [data-calendly] ouvre ensuite Calendly
+  // CTA : on ferme d'abord le modal (top layer) ; le gestionnaire global [data-form] ouvre ensuite le formulaire
   cta.addEventListener("click", closeModal);
 
   render(false);
@@ -3078,7 +3178,7 @@ const REALISATIONS = [
      image    → { desktop, mobile, w, h, mw, mh } : vraies captures WebP de la démo (sinon mockup abstrait)
      features → puces affichées sous le nom
      visible  → false = prêt mais caché
-     slug     → utm_content=template-{slug} dans Calendly · color → couleur de la niche
+     slug     → source template-{slug} + champ template du formulaire · color → couleur de la niche
      1 carte visible = carte vedette centrée; la grille se réadapte seule avec 2+ cartes. */
   var TEMPLATES = [
     { slug:"construction", nom:"Construction", niche:"Construction · Paysagement", color:"#FFB200",
@@ -3120,7 +3220,7 @@ const REALISATIONS = [
           '<ul class="tcard__feats">' + t.features.map(function(f){ return "<li>" + esc(f) + "</li>"; }).join("") + '</ul>' +
           '<div class="tcard__actions">' +
             '<a class="btn btn--solid tcard__cta" href="' + demo + '" target="_blank" rel="noopener" aria-label="Voir la démo live du modèle ' + esc(t.nom) + ' (nouvel onglet)">Voir la démo live →</a>' +
-            '<a class="btn btn--outline tcard__cta" href="#rdv" data-calendly="template-' + esc(t.slug) + '" data-calendly-campaign="gnj-web" aria-label="Je veux le modèle ' + esc(t.nom) + '">Je le veux →</a>' +
+            '<a class="btn btn--outline tcard__cta" href="#rdv" data-form="template" data-source="template-' + esc(t.slug) + '" data-template="' + esc(t.slug) + '" data-template-nom="' + esc(t.nom) + '" aria-label="Je veux le modèle ' + esc(t.nom) + '">Je le veux →</a>' +
           '</div>' +
         '</div></article></li>';
     }).join("") +
@@ -3130,7 +3230,7 @@ const REALISATIONS = [
         '<div class="tcard__body">' +
           '<h2 class="tcard__name" id="tghost-title">Plus de sites web à venir</h2>' +
           '<p class="tghost__sub">De nouvelles industries s\'ajoutent bientôt. La vôtre est pas là? On la cooke sur mesure.</p>' +
-          '<div class="tcard__actions"><a class="btn btn--outline tcard__cta" href="#rdv" data-calendly="gnj-web">Prendre rendez-vous →</a></div>' +
+          '<div class="tcard__actions"><a class="btn btn--outline tcard__cta" href="#rdv" data-form="site-web" data-source="gnj-web">Parlez-nous de votre projet →</a></div>' +
         '</div></article></li>';
   }
   document.querySelectorAll(".gweb__year").forEach(function(el){ el.textContent = new Date().getFullYear(); });
@@ -3140,7 +3240,7 @@ const REALISATIONS = [
   var web = document.getElementById("gnj-web");
   var trans = document.getElementById("vtrans");
   var label = document.getElementById("vtransLabel");
-  var navCta = document.querySelector(".nav [data-calendly-web]");
+  var navCta = document.querySelector(".nav [data-source-web]");
   var opts = document.querySelectorAll(".vswitch__opt");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var TITLE_MEDIA = document.title;
@@ -3160,7 +3260,7 @@ const REALISATIONS = [
     opts.forEach(function(o){
       if (o.getAttribute("data-view-go") === view) o.setAttribute("aria-current", "page"); else o.removeAttribute("aria-current");
     });
-    if (navCta) navCta.setAttribute("data-calendly", isWeb ? navCta.getAttribute("data-calendly-web") : "nav");
+    if (navCta) navCta.setAttribute("data-source", isWeb ? navCta.getAttribute("data-source-web") : "nav");
     var target = !isWeb && location.hash.length > 1 && location.hash !== "#top" ? document.getElementById(location.hash.slice(1)) : null;
     if (target) target.scrollIntoView({behavior:"instant"});   // ex. lien #rdv suivi depuis la vue Web
     else window.scrollTo({top:isWeb ? 0 : mediaY, left:0, behavior:"instant"});
@@ -3217,6 +3317,394 @@ const REALISATIONS = [
 
   // Lien direct /#web : vue Web immédiate, sans rideau
   if (wanted() === "web") apply("web");
+})();
+</script>
+<script>
+/* ============================================================
+   FORMULAIRES DE DEMANDE — un formulaire par service, double envoi (Web3Forms + George/Supabase)
+   Tout CTA [data-form="general|site-web|pubs-meta|visibilite|template"] ouvre le modal.
+   data-source → colonne source (hero-cta, nav, section-dev, template-{slug}…) · data-template → slug du modèle
+   ============================================================ */
+(function(){
+  "use strict";
+
+  /* --- Destinations --- */
+  var WEB3FORMS_URL = "https://api.web3forms.com/submit";
+  var WEB3FORMS_KEY = "TA_CLE_ICI";   // ← clé d'accès Web3Forms (web3forms.com → Create Access Key)
+  var SUPABASE_URL = "https://lunvhohgaygzklmxfosf.supabase.co/rest/v1/site_leads";
+  var SUPABASE_KEY = "sb_publishable_rA4185smc4EBHMt2gw7eUw_4juRevFj";
+  var TIMEOUT = 15000;
+
+  /* --- Questions par service : ajouter/retirer une question = éditer ce tableau.
+     cle → clé snake_case dans reponses (George en fait le libellé) · type : chips | textarea | text
+     multiple:true → chips à choix multiples (array) · optionnel:true → pas obligatoire --- */
+  var FORMS = {
+    "site-web": {
+      eyebrow:"// Site web", titre:"Ton site web, parlons-en.", sujet:"LEAD SITE WEB",
+      sous:"Quelques questions rapides pis on te revient avec un plan clair.",
+      questions:[
+        { cle:"a_deja_un_site", label:"As-tu déjà un site?", type:"chips", choix:["Oui, à refaire","Non, je pars de zéro"] },
+        { cle:"objectif_principal", label:"C'est quoi le but principal?", type:"chips", choix:["Avoir l'air pro","Générer des leads","Vendre en ligne"] },
+        { cle:"pourquoi_maintenant", label:"Pourquoi tu veux ça maintenant?", type:"textarea", optionnel:true, ph:"Ex. : on ouvre une 2e succursale, le site actuel nous fait honte…" }
+      ]
+    },
+    "pubs-meta": {
+      eyebrow:"// Publicité Meta", titre:"Des pubs qui ramènent des clients.", sujet:"LEAD PUBS META",
+      sous:"Dis-nous où t'en es — on regarde ça pis on te revient avec un plan.",
+      questions:[
+        { cle:"pubs_en_ce_moment", label:"Tu fais des pubs en ce moment?", type:"chips", choix:["Oui","Non","Déjà essayé, ça a pas marché"] },
+        { cle:"objectif_principal", label:"C'est quoi ton objectif #1?", type:"chips", choix:["Plus de clients","Plus de visibilité","Remplir mon agenda"] },
+        { cle:"pourquoi_maintenant", label:"Pourquoi maintenant?", type:"textarea", optionnel:true, ph:"Ex. : saison morte qui s'en vient, nouveau service à lancer…" }
+      ]
+    },
+    "visibilite": {
+      eyebrow:"// Contenu & visibilité", titre:"Fais-toi voir.", sujet:"LEAD VISIBILITÉ",
+      sous:"Des Reels qui font connaître ta business. Parle-nous de toi.",
+      questions:[
+        { cle:"situation_actuelle", label:"T'es sur les réseaux en ce moment?", type:"chips", choix:["Oui mais ça lève pas","Non pas vraiment","Oui ça va bien"] },
+        { cle:"ce_que_le_monde_doit_voir", label:"Qu'est-ce que tu veux que le monde voie?", type:"textarea", ph:"Ton monde, ton expertise, tes avant/après…" }
+      ]
+    },
+    "template": {
+      eyebrow:"// GNJ Web", titre:"Ce modèle-là, à ton nom.", sujet:"LEAD TEMPLATE",
+      sous:"On le personnalise à ta business pis t'es en ligne en 48 h.",
+      questions:[
+        { cle:"quand_en_ligne", label:"Quand est-ce que tu veux être en ligne?", type:"chips", choix:["Cette semaine","Ce mois-ci","Pas pressé"] }
+      ]
+    }
+  };
+  // Formulaire général (nav, CTA final…) : on choisit le service d'abord
+  var GENERAL = { eyebrow:"// Nouveau projet", titre:"Parlez-nous de votre projet.", sous:"2 minutes. On te revient en dedans de 24 h." };
+  var SERVICE_CHOIX = [["site-web","Site web"],["pubs-meta","Pubs"],["visibilite","Contenu"]];
+  var CONTACT = [
+    { cle:"prenom_nom", label:"Prénom et nom", type:"text", ac:"name", ph:"Marie Tremblay" },
+    { cle:"business", label:"Nom de la business", type:"text", ac:"organization", ph:"Ta business" },
+    { cle:"telephone", label:"Meilleur numéro de cell", type:"tel", ac:"tel", im:"tel", ph:"418 555-1234" },
+    { cle:"courriel", label:"Courriel", type:"email", ac:"email", im:"email", ph:"toi@business.ca" }
+  ];
+
+  var dlg = document.getElementById("lform");
+  if (!dlg) return;
+  var q = function(sel){ return dlg.querySelector(sel); };
+  var form = q(".lform__form"), fieldsEl = q(".lform__fields"), alertEl = q(".lform__alert");
+  var submitBtn = q(".lform__submit"), submitTxt = q(".lform__submit-txt"), done = q(".lform__done");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mobile = window.matchMedia("(max-width:768px)");
+
+  // État : conservé tant que la demande n'est pas envoyée (fermer/rouvrir ou échec = rien de perdu)
+  var ctx = { general:false, service:null, source:null, template:null, templateNom:null };
+  var vals = {};
+  var uid = 0;
+
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  /* --- Rendu --- */
+  function fieldHTML(f, i){
+    var id = "lf-" + f.cle, err = '<p class="lf-err" id="' + id + '-err"></p>', st = ' style="--i:' + i + '"';
+    var opt = f.optionnel ? ' <span class="lf-opt">(optionnel)</span>' : "";
+    if (f.type === "chips"){
+      var cur = vals[f.cle];
+      return '<fieldset class="lf-field"' + st + '><legend class="lf-label">' + esc(f.label) + opt + '</legend>' +
+        '<div class="lf-chips" data-cle="' + f.cle + '" aria-describedby="' + id + '-err">' +
+        f.choix.map(function(c){
+          var on = f.multiple ? (cur || []).indexOf(c) > -1 : cur === c;
+          return '<label class="lf-chip"><input type="' + (f.multiple ? "checkbox" : "radio") + '" name="' + f.cle + '" value="' + esc(c) + '"' + (on ? " checked" : "") + '><span>' + esc(c) + '</span></label>';
+        }).join("") + '</div>' + err + '</fieldset>';
+    }
+    var v = vals[f.cle] || "";
+    var attrs = ' id="' + id + '" name="' + f.cle + '" class="lf-input" aria-describedby="' + id + '-err"' +
+      (f.ac ? ' autocomplete="' + f.ac + '"' : "") + (f.im ? ' inputmode="' + f.im + '"' : "") +
+      (f.ph ? ' placeholder="' + esc(f.ph) + '"' : "") + (f.optionnel ? "" : " required");
+    var input = f.type === "textarea"
+      ? '<textarea' + attrs + ' rows="3" maxlength="1000">' + esc(v) + '</textarea>'
+      : '<input type="' + f.type + '"' + attrs + ' value="' + esc(v) + '"' + (f.type === "text" ? ' autocapitalize="words"' : "") + ' maxlength="160">';
+    return '<div class="lf-field"' + st + '><label class="lf-label" for="' + id + '">' + esc(f.label) + opt + '</label>' + input + err + '</div>';
+  }
+
+  function render(animate){
+    var def = ctx.service ? FORMS[ctx.service] : null;
+    var head = ctx.general ? GENERAL : def;
+    q(".lform__eyebrow").textContent = head.eyebrow;
+    q(".lform__title").textContent = head.titre;
+    q(".lform__sub").textContent = head.sous;
+    var pick = q(".lform__pick");
+    pick.hidden = ctx.service !== "template";
+    pick.textContent = ctx.service === "template" ? "Modèle choisi : " + (ctx.templateNom || ctx.template) : "";
+
+    var list = [];
+    if (ctx.general) list.push({ cle:"service", label:"Ça concerne quoi?", type:"chips", choix:SERVICE_CHOIX.map(function(s){ return s[1]; }) });
+    if (def) list = list.concat(def.questions, CONTACT);
+    var html = "";
+    list.forEach(function(f, i){ html += fieldHTML(f, i); });
+    fieldsEl.innerHTML = html;
+    q(".lform__foot").hidden = !def;
+    if (animate && !reduce){ dlg.classList.remove("is-anim"); void dlg.offsetWidth; dlg.classList.add("is-anim"); }
+  }
+
+  function currentFields(){
+    var def = ctx.service ? FORMS[ctx.service] : null;
+    return def ? def.questions.concat(CONTACT) : [];
+  }
+
+  /* --- Saisie : l'état suit chaque champ --- */
+  form.addEventListener("input", function(e){
+    var t = e.target;
+    if (!t.name || t.name === "site_internet" || t.type === "radio" || t.type === "checkbox") return;
+    vals[t.name] = t.value;
+    if (t.getAttribute("aria-invalid") === "true") setErr(t.name, "");
+  });
+  form.addEventListener("change", function(e){
+    var t = e.target;
+    if (t.type !== "radio" && t.type !== "checkbox") return;
+    if (t.name === "service"){
+      var pair = SERVICE_CHOIX.filter(function(s){ return s[1] === t.value; })[0];
+      vals.service = t.value;
+      ctx.service = pair[0];
+      alertEl.textContent = "";
+      render(true);
+      var first = fieldsEl.querySelectorAll(".lf-field")[1];
+      if (first && mobile.matches) first.scrollIntoView({block:"start", behavior:reduce ? "auto" : "smooth"});
+      return;
+    }
+    if (t.type === "checkbox"){
+      vals[t.name] = Array.prototype.map.call(form.querySelectorAll('input[name="' + t.name + '"]:checked'), function(i){ return i.value; });
+    } else vals[t.name] = t.value;
+    setErr(t.name, "");
+  });
+
+  /* --- Validation --- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function phoneDigits(v){
+    var d = String(v || "").replace(/\D/g, "");
+    if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+    return d;
+  }
+  function formatPhone(d){ return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6); }
+
+  function setErr(cle, msg){
+    var errEl = dlg.querySelector("#lf-" + cle + "-err");
+    var target = dlg.querySelector('.lf-chips[data-cle="' + cle + '"]') || dlg.querySelector("#lf-" + cle);
+    if (errEl) errEl.textContent = msg;
+    if (target){ if (msg) target.setAttribute("aria-invalid", "true"); else target.removeAttribute("aria-invalid"); }
+  }
+
+  function validate(){
+    var firstBad = null;
+    currentFields().forEach(function(f){
+      var v = vals[f.cle], msg = "";
+      var empty = Array.isArray(v) ? !v.length : !String(v || "").trim();
+      if (empty && !f.optionnel) msg = f.type === "chips" ? "Choisis une option." : "Ce champ est requis.";
+      else if (!empty && f.cle === "courriel" && !EMAIL_RE.test(String(v).trim())) msg = "Ce courriel a pas l'air valide.";
+      else if (!empty && f.cle === "telephone" && phoneDigits(v).length !== 10) msg = "Entre un numéro à 10 chiffres (ex. 418 555-1234).";
+      setErr(f.cle, msg);
+      if (msg && !firstBad) firstBad = f;
+    });
+    return firstBad;
+  }
+
+  function focusField(f){
+    var el = f.type === "chips" ? dlg.querySelector('input[name="' + f.cle + '"]') : dlg.querySelector("#lf-" + f.cle);
+    if (!el) return;
+    el.focus({preventScroll:true});
+    el.closest(".lf-field").scrollIntoView({block:"center", behavior:reduce ? "auto" : "smooth"});
+  }
+
+  /* --- Envoi --- */
+  function withTimeout(url, opts){
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, TIMEOUT) : null;
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).finally(function(){ clearTimeout(timer); });
+  }
+
+  function buildLead(){
+    var reponses = {};
+    FORMS[ctx.service].questions.forEach(function(f){
+      var v = vals[f.cle];
+      if (Array.isArray(v) ? v.length : String(v || "").trim()) reponses[f.cle] = Array.isArray(v) ? v.slice() : String(v).trim();
+    });
+    return {
+      service: ctx.service,
+      source: ctx.source || null,
+      template: ctx.service === "template" ? (ctx.template || null) : null,
+      prenom_nom: String(vals.prenom_nom).trim(),
+      business: String(vals.business).trim(),
+      telephone: formatPhone(phoneDigits(vals.telephone)),
+      courriel: String(vals.courriel).trim(),
+      reponses: reponses
+    };
+  }
+
+  function sendSupabase(lead){
+    return withTimeout(SUPABASE_URL, {
+      method:"POST",
+      headers:{ apikey:SUPABASE_KEY, "Content-Type":"application/json", Prefer:"return=minimal" },
+      body:JSON.stringify(lead)
+    }).then(function(r){ if (r.status !== 201) throw new Error("Supabase HTTP " + r.status); });
+  }
+
+  function sendWeb3Forms(lead){
+    if (!WEB3FORMS_KEY || WEB3FORMS_KEY === "TA_CLE_ICI") return Promise.reject(new Error("Web3Forms : clé d'accès pas configurée"));
+    var def = FORMS[lead.service];
+    var payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: def.sujet + (lead.template ? " (" + lead.template + ")" : "") + " — " + lead.prenom_nom,
+      from_name: "Site GNJ Média",
+      replyto: lead.courriel,
+      "Prénom et nom": lead.prenom_nom,
+      "Business": lead.business,
+      "Téléphone": lead.telephone,
+      "Courriel": lead.courriel,
+      "Service": lead.service,
+      "Source": lead.source || "—"
+    };
+    if (lead.template) payload["Template"] = lead.template;
+    def.questions.forEach(function(f){
+      var v = lead.reponses[f.cle];
+      payload[f.label] = v == null ? "—" : (Array.isArray(v) ? v.join(", ") : v);
+    });
+    return withTimeout(WEB3FORMS_URL, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", Accept:"application/json" },
+      body:JSON.stringify(payload)
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if (!r.ok || !j.success) throw new Error("Web3Forms HTTP " + r.status + (j.message ? " — " + j.message : ""));
+      });
+    });
+  }
+
+  var sending = false;
+  function setBusy(on){
+    sending = on;
+    if (on) submitBtn.setAttribute("aria-busy", "true"); else submitBtn.removeAttribute("aria-busy");
+    submitTxt.textContent = on ? "Envoi en cours…" : (submitBtn.dataset.retry ? "Réessayer l'envoi →" : "Envoyer ma demande →");
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (sending || !ctx.service) return;
+    alertEl.textContent = "";
+    var bad = validate();
+    if (bad){ focusField(bad); return; }
+
+    // Honeypot rempli = robot : aucun envoi (ni courriel ni George), faux succès
+    if (form.elements.site_internet.value){ showDone(); return; }
+
+    var lead = buildLead();
+    setBusy(true);
+    Promise.allSettled([sendWeb3Forms(lead), sendSupabase(lead)]).then(function(res){
+      var names = ["Web3Forms", "George (Supabase)"];
+      var ok = res.some(function(r){ return r.status === "fulfilled"; });
+      res.forEach(function(r, i){ if (r.status === "rejected") console.warn("[formulaire] envoi " + names[i] + " échoué :", r.reason && r.reason.message || r.reason); });
+      if (ok){ delete submitBtn.dataset.retry; setBusy(false); showDone(); return; }
+      submitBtn.dataset.retry = "1";
+      setBusy(false);
+      alertEl.innerHTML = "Oups, l'envoi a pas passé. Vérifie ta connexion pis réessaie — tes réponses sont gardées. " +
+        'Sinon, écris-nous à <a href="mailto:contact@gnjmedia.ca">contact@gnjmedia.ca</a>.';
+    });
+  });
+
+  function showDone(){
+    form.hidden = true;
+    done.hidden = false;
+    vals = {};
+    var t = done.querySelector(".lform__done-title");
+    t.focus({preventScroll:true});
+    q(".lform__scroll").scrollTop = 0;
+  }
+
+  /* --- Ouverture / fermeture (même mécanique que les autres modals) --- */
+  var lockY = 0, isOpen = false, opener = null;
+  function lockScroll(){
+    lockY = window.scrollY;
+    var sb = window.innerWidth - document.documentElement.clientWidth, b = document.body.style;
+    b.position = "fixed"; b.top = -lockY + "px"; b.left = "0"; b.right = "0"; b.width = "100%";
+    if (sb > 0) b.paddingRight = sb + "px";
+  }
+  function unlockScroll(){
+    var b = document.body.style, h = document.documentElement.style;
+    b.position = b.top = b.left = b.right = b.width = b.paddingRight = "";
+    var prev = h.scrollBehavior;
+    h.scrollBehavior = "auto";
+    window.scrollTo(0, lockY);
+    h.scrollBehavior = prev;
+  }
+
+  window.openLeadForm = function(service, source, template, templateNom){
+    var general = !FORMS[service];
+    var sameCtx = ctx.general === general && (general || ctx.service === service) && ctx.template === (template || null);
+    if (!sameCtx){
+      // Changement de formulaire : on garde les coordonnées déjà tapées, pas les réponses de l'autre service
+      var keep = {};
+      CONTACT.forEach(function(f){ if (vals[f.cle]) keep[f.cle] = vals[f.cle]; });
+      vals = keep;
+      ctx.general = general;
+      ctx.service = general ? null : service;
+    }
+    ctx.source = source || null;
+    ctx.template = template || null;
+    ctx.templateNom = templateNom || null;
+    form.hidden = false; done.hidden = true;
+    alertEl.textContent = "";
+    render(true);
+    if (!dlg.open){
+      opener = document.activeElement;
+      lockScroll();
+      document.body.classList.add("form-open");
+      dlg.showModal();
+      isOpen = true;
+      syncViewport();
+    }
+    q(".lform__scroll").scrollTop = 0;
+    q(".lform__close").focus({preventScroll:true});
+  };
+
+  function cleanup(){
+    if (!isOpen) return;
+    isOpen = false;
+    dlg.classList.remove("is-anim");
+    document.body.classList.remove("form-open");
+    unlockScroll();
+    if (!done.hidden){ ctx = { general:false, service:null, source:null, template:null, templateNom:null }; }
+    if (opener && opener.focus) opener.focus({preventScroll:true});
+  }
+  function closeForm(){ if (dlg.open) dlg.close(); cleanup(); }
+  dlg.addEventListener("close", cleanup);
+  q(".lform__close").addEventListener("click", closeForm);
+  q(".lform__ok").addEventListener("click", closeForm);
+  var downOnBackdrop = false;
+  function isBackdrop(t){ return t === dlg || t.classList.contains("lform__scroll") || t.classList.contains("lform__scrim"); }
+  dlg.addEventListener("pointerdown", function(e){ downOnBackdrop = isBackdrop(e.target); });
+  dlg.addEventListener("click", function(e){ if (downOnBackdrop && isBackdrop(e.target)) closeForm(); downOnBackdrop = false; });
+
+  /* --- Cellulaire : le champ actif reste visible au-dessus du clavier --- */
+  function syncViewport(){
+    var vv = window.visualViewport;
+    if (!vv || !mobile.matches){ dlg.style.removeProperty("--lf-vh"); return; }
+    dlg.style.setProperty("--lf-vh", vv.height + "px");
+  }
+  if (window.visualViewport){
+    window.visualViewport.addEventListener("resize", function(){
+      if (!isOpen) return;
+      syncViewport();
+      var a = document.activeElement;
+      if (a && dlg.contains(a) && a.classList.contains("lf-input")) a.scrollIntoView({block:"center"});
+    });
+  }
+  dlg.addEventListener("focusin", function(e){
+    var t = e.target;
+    if (!mobile.matches || !t.classList || !t.classList.contains("lf-input")) return;
+    setTimeout(function(){ if (document.activeElement === t) t.scrollIntoView({block:"center", behavior:reduce ? "auto" : "smooth"}); }, 320);
+  });
+
+  /* --- Tous les CTA --- */
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-form]");
+    if (!t) return;
+    e.preventDefault();
+    window.openLeadForm(t.getAttribute("data-form"), t.getAttribute("data-source"), t.getAttribute("data-template"), t.getAttribute("data-template-nom"));
+  });
 })();
 </script>
 </body>
