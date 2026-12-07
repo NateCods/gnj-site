@@ -1696,7 +1696,7 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
 }
 
 /* ============================================================
-   FORMULAIRES DE DEMANDE — modal glass par service
+   FORMULAIRES DE DEMANDE — modal multi-étapes (une question à la fois)
    Même mécanique que .rmodal : <dialog> natif, X / Esc / clic fond, scroll lock, nav masquée.
    ============================================================ */
 .lform{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;
@@ -1704,103 +1704,165 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
 .lform:not([open]){display:none}
 .lform::backdrop{background:transparent}
 .lform[open]{animation:vmodalIn .3s var(--ease)}
-.lform__scrim{position:absolute;inset:0;background:rgba(6,6,8,.76);
-  -webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2)}
-.lform__scrim::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 70% 30%,rgba(24,119,242,.18),transparent 70%)}
-.lform__scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  display:grid;place-items:center;padding:clamp(4.5rem,8vw,5.5rem) var(--pad) clamp(2rem,5vw,4rem)}
-.lform__panel{position:relative;width:100%;max-width:640px;border-radius:24px;
-  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  box-shadow:var(--elev-blue-hi),0 60px 140px -60px rgba(24,119,242,.5)}
-.lform[open] .lform__panel{animation:rmodalIn .55s cubic-bezier(.16,1,.3,1)}
-.lform__body{padding:clamp(1.6rem,4vw,2.6rem) clamp(1.3rem,4vw,2.6rem) 0}
-.lform__eyebrow{display:block;margin-bottom:.9rem}
-.lform__title{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.2vw,2.7rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
-.lform__sub{margin-top:.7rem;color:var(--muted);font-size:1rem;line-height:1.5}
-.lform__pick{display:inline-flex;align-items:center;gap:.5em;margin-top:1rem;padding:.5em .9em;border-radius:999px;
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8EC5FF;
+.lform__scrim{position:absolute;inset:0;background:rgba(6,6,8,.62);
+  -webkit-backdrop-filter:blur(26px) saturate(1.25);backdrop-filter:blur(26px) saturate(1.25)}
+/* Lueur bleue derrière le modal + grille blueprint : pas un void noir */
+.lform__scrim::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 52% 46% at 50% 50%,rgba(24,119,242,.30),rgba(24,119,242,.08) 45%,transparent 72%)}
+.lform__scrim::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:var(--grid) var(--grid);background-position:center;
+  -webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%)}
+.lform__wrap{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(1rem,3vw,2.5rem)}
+.lform__panel{position:relative;width:min(840px,100%);height:min(640px,100%);display:flex;flex-direction:column;overflow:hidden;
+  border-radius:28px;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 40%,rgba(14,14,18,.7));
+  border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(24,119,242,.32),0 0 60px -12px rgba(24,119,242,.55),
+    0 40px 90px -30px rgba(0,0,0,.95),0 90px 180px -60px rgba(24,119,242,.45)}
+.lform[open] .lform__panel{animation:rmodalIn .6s cubic-bezier(.16,1,.3,1)}
+/* Progression */
+.lf-prog{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.07);z-index:3}
+.lf-prog__bar{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--p,0));
+  background:linear-gradient(90deg,#1877F2,#5AA9FF);box-shadow:0 0 14px rgba(24,119,242,.95),0 0 4px rgba(90,169,255,.9);
+  transition:transform .55s var(--ease)}
+.lf-head{position:relative;z-index:2;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:.75rem;
+  padding:clamp(1rem,2.4vw,1.5rem) clamp(1rem,2.4vw,1.5rem) 0}
+.lf-head__mid{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0;text-align:center}
+.lf-eyebrow{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--meta);text-shadow:0 0 14px rgba(24,119,242,.55)}
+.lf-count{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.lf-iconbtn{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:#fff;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);
+  transition:background .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease),opacity .25s var(--ease)}
+.lf-iconbtn svg{width:18px;height:18px}
+.lf-iconbtn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+.lf-close:hover{transform:rotate(90deg)}
+.lf-back:hover{transform:translateX(-3px)}
+.lf-back[hidden]{display:grid;visibility:hidden;opacity:0;pointer-events:none}
+.lf-iconbtn:focus-visible{outline:2px solid #8EC5FF;outline-offset:3px}
+/* Scène : une étape à la fois */
+.lform__form{flex:1;min-height:0;display:flex;flex-direction:column}
+.lform__form[hidden]{display:none}
+.lf-stage{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column}
+.lf-step{margin:auto 0;width:100%;padding:clamp(1.4rem,3vw,2.2rem) clamp(1.4rem,6vw,4.5rem) clamp(1.4rem,3vw,2rem);outline:none}
+.lf-step.is-out{opacity:0;transform:translateX(calc(var(--dir,1) * -36px));transition:opacity .2s ease,transform .2s ease}
+.lf-step.is-in{animation:lfStepIn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes lfStepIn{from{opacity:0;transform:translateX(calc(var(--dir,1) * 44px))}}
+.lf-kicker{display:inline-flex;align-items:center;gap:.5em;margin-bottom:1rem;padding:.45em .85em;border-radius:999px;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#8EC5FF;
   border:1px solid rgba(24,119,242,.55);background:rgba(24,119,242,.1);box-shadow:0 0 18px -6px rgba(24,119,242,.7)}
-.lform__pick[hidden]{display:none}
-.lform__form:has(.lform__foot[hidden]) .lform__body{padding-bottom:clamp(1.6rem,4vw,2.6rem)}
-.lform__fields{display:grid;gap:1.35rem;margin-top:1.8rem;border:0;min-width:0}
-.lf-field{display:grid;gap:.55rem;min-width:0;border:0}
-.lform.is-anim .lf-field{animation:lfIn .55s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms + 80ms)}
+.lf-q{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.06;letter-spacing:-.025em;text-wrap:balance;outline:none}
+.lf-hint{margin-top:.7rem;color:var(--muted);font-size:1rem;line-height:1.5}
+.lf-body{margin-top:clamp(1.4rem,3vw,2rem)}
+.lf-cascade > *{animation:lfIn .5s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms + 120ms)}
 @keyframes lfIn{from{opacity:0;transform:translateY(14px)}}
-.lf-label{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);padding:0}
-.lf-opt{color:var(--faint);letter-spacing:.06em;text-transform:none}
-.lf-input{width:100%;min-width:0;font:inherit;font-size:max(16px,1rem);line-height:1.4;color:#fff;
-  padding:.85em 1em;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);
-  transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease);-webkit-appearance:none;appearance:none}
-.lf-input::placeholder{color:rgba(255,255,255,.4)}
-textarea.lf-input{min-height:5.5em;resize:vertical}
-.lf-input:hover{border-color:rgba(255,255,255,.32)}
-.lf-input:focus{outline:none;border-color:var(--meta);background:rgba(24,119,242,.08);
-  box-shadow:0 0 0 3px rgba(24,119,242,.28),0 0 28px -6px rgba(24,119,242,.75)}
-.lf-input[aria-invalid="true"]{border-color:#FF6B6B}
-.lf-chips{display:flex;flex-wrap:wrap;gap:.55rem}
-.lf-chip{position:relative}
-.lf-chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.lf-chip span{display:inline-flex;align-items:center;min-height:44px;padding:.6em 1.15em;border-radius:999px;cursor:pointer;
-  font-size:.95rem;line-height:1.25;color:rgba(255,255,255,.9);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);
-  transition:border-color .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
-.lf-chip:hover span{border-color:rgba(255,255,255,.4)}
-.lf-chip input:checked + span{color:#fff;border-color:var(--meta);background:rgba(24,119,242,.22);
-  box-shadow:0 0 0 1px var(--meta),0 0 24px -4px rgba(24,119,242,.85)}
+/* Chips : grosses, appétissantes */
+.lf-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.8rem}
+.lf-chip{position:relative;display:block}
+.lf-chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.lf-chip span{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:64px;height:100%;
+  padding:1.05em 1.25em;border-radius:18px;cursor:pointer;font-size:1.08rem;font-weight:500;line-height:1.25;color:rgba(255,255,255,.92);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);
+  transition:border-color .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease),color .25s var(--ease),transform .3s var(--ease)}
+.lf-chip span::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);
+  transition:background .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.lf-chip:hover span{border-color:rgba(24,119,242,.7);transform:translateY(-3px) rotate(-.4deg);
+  box-shadow:0 14px 30px -14px rgba(24,119,242,.8),0 0 0 1px rgba(24,119,242,.25)}
+.lf-chip input:checked + span{color:#fff;border-color:#3B9BFF;background:linear-gradient(180deg,#1877F2,#0F5FD0);
+  box-shadow:0 0 0 1px #3B9BFF,0 12px 34px -8px rgba(24,119,242,.95),0 0 40px -6px rgba(24,119,242,.8)}
+.lf-chip input:checked + span::after{border-color:#fff;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231877F2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+.lf-chip input:checked + span.is-pop{animation:lfPopChip .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lfPopChip{50%{transform:scale(1.04)}}
 .lf-chip input:focus-visible + span{outline:2px solid #8EC5FF;outline-offset:3px}
-.lf-chip input:active + span{transform:scale(.97)}
-.lf-chips[aria-invalid="true"] .lf-chip span{border-color:rgba(255,107,107,.6)}
-.lf-err{font-size:.86rem;color:#FF8A8A;min-height:0}
+/* Champs */
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1rem}
+.lf-field{display:grid;gap:.5rem;min-width:0}
+.lf-label{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.lf-input{width:100%;min-width:0;font:inherit;font-size:max(16px,1.05rem);line-height:1.4;color:#fff;
+  padding:.95em 1.1em;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease);-webkit-appearance:none;appearance:none}
+.lf-input::placeholder{color:rgba(255,255,255,.38)}
+textarea.lf-input{min-height:7.5em;resize:vertical}
+.lf-input:hover{border-color:rgba(255,255,255,.34)}
+.lf-input:focus{outline:none;border-color:var(--meta);background:rgba(24,119,242,.08);
+  box-shadow:0 0 0 3px rgba(24,119,242,.28),0 0 30px -6px rgba(24,119,242,.8)}
+.lf-input[aria-invalid="true"]{border-color:#FF6B6B}
+.lf-err{margin-top:.6rem;font-size:.92rem;color:#FF8A8A}
 .lf-err:empty{display:none}
-.lf-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.lform__foot{position:relative;z-index:2;margin-top:1.8rem;padding:1.1rem clamp(1.3rem,4vw,2.6rem) clamp(1.3rem,3vw,2rem);
-  border-radius:0 0 24px 24px;background:linear-gradient(180deg,rgba(14,14,18,0),rgba(14,14,18,.92) 35%)}
-.lform__alert{margin-bottom:.9rem;padding:.85em 1em;border-radius:14px;font-size:.95rem;line-height:1.45;
+.lf-field .lf-err{margin-top:0}
+.lf-shake{animation:lfShake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes lfShake{20%,80%{transform:translateX(-3px)}30%,70%{transform:translateX(6px)}40%,60%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+.lf-tip{margin-top:.9rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.lf-tip kbd{font:inherit;padding:.15em .45em;border-radius:6px;border:1px solid rgba(255,255,255,.25)}
+/* Récap */
+.lf-recap{display:flex;flex-wrap:wrap;gap:.55rem}
+.lf-recap li{list-style:none;display:inline-flex;align-items:baseline;gap:.55em;max-width:100%;padding:.6em .95em;border-radius:999px;
+  font-size:.95rem;color:#fff;background:rgba(24,119,242,.14);border:1px solid rgba(24,119,242,.5);box-shadow:0 0 20px -8px rgba(24,119,242,.8);overflow-wrap:anywhere}
+.lf-recap b{font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#8EC5FF;white-space:nowrap}
+/* Pied : actions */
+.lf-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:.8rem;flex-wrap:wrap;
+  padding:1rem clamp(1.4rem,6vw,4.5rem) clamp(1.2rem,3vw,1.8rem);border-top:1px solid rgba(255,255,255,.07)}
+.lf-foot[hidden]{display:none}
+.lf-alert{flex-basis:100%;padding:.85em 1em;border-radius:14px;font-size:.95rem;line-height:1.45;
   color:#FFD0D0;background:rgba(255,80,80,.1);border:1px solid rgba(255,107,107,.45)}
-.lform__alert:empty{display:none}
-.lform__alert a{color:#fff;text-decoration:underline}
-.lform__submit{width:100%;justify-content:center;border:0;cursor:pointer;font-weight:500}
-.lform__submit[aria-busy="true"]{pointer-events:none;opacity:.85}
-.lform__spin{display:none;width:1em;height:1em;border-radius:50%;border:2px solid rgba(10,10,11,.25);border-top-color:var(--ink);animation:lfSpin .7s linear infinite}
-.lform__submit[aria-busy="true"] .lform__spin{display:inline-block}
+.lf-alert:empty{display:none}
+.lf-alert a{color:#fff;text-decoration:underline}
+.lf-skip{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:.9em 1em;cursor:pointer;border-radius:999px}
+.lf-skip:hover{color:#fff}
+.lf-skip[hidden]{display:none}
+.lf-next{justify-content:center;border:0;cursor:pointer;font-weight:500}
+.lf-next[hidden]{display:none}
+.lf-next--send{min-width:min(100%,340px);font-size:1rem;padding:1.15em 2.2em;
+  box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 34px rgba(255,255,255,.4),0 18px 50px -12px rgba(24,119,242,.9)}
+.lf-next[aria-busy="true"]{pointer-events:none;opacity:.85}
+.lf-spin{display:none;width:1em;height:1em;border-radius:50%;border:2px solid rgba(10,10,11,.25);border-top-color:var(--ink);animation:lfSpin .7s linear infinite}
+.lf-next[aria-busy="true"] .lf-spin{display:inline-block}
 @keyframes lfSpin{to{transform:rotate(360deg)}}
-.lform__legal{margin-top:.75rem;text-align:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.lf-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 /* Succès */
-.lform__done{padding:clamp(2.4rem,6vw,3.6rem) clamp(1.3rem,4vw,2.6rem);text-align:center;display:grid;justify-items:center;gap:1rem}
-.lform__done[hidden]{display:none}
-.lf-check{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(24,119,242,.16);
-  border:1px solid rgba(24,119,242,.7);box-shadow:0 0 50px -8px rgba(24,119,242,.9);animation:lfPop .6s cubic-bezier(.3,1.5,.5,1) both}
-.lf-check svg{width:42px;height:42px}
+.lf-done{flex:1;display:grid;place-content:center;justify-items:center;gap:1rem;text-align:center;padding:2rem clamp(1.4rem,6vw,4.5rem) 3rem}
+.lf-done[hidden]{display:none}
+.lf-check{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:rgba(24,119,242,.18);
+  border:1px solid rgba(24,119,242,.75);box-shadow:0 0 60px -6px rgba(24,119,242,.95);animation:lfPop .6s cubic-bezier(.3,1.5,.5,1) both}
+.lf-check svg{width:46px;height:46px}
 .lf-check path{stroke-dasharray:30;stroke-dashoffset:30;animation:lfDraw .5s var(--ease) .35s forwards}
 @keyframes lfPop{from{transform:scale(.4);opacity:0}}
 @keyframes lfDraw{to{stroke-dashoffset:0}}
-.lform__done-title{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.02;letter-spacing:-.03em}
-.lform__done p{color:var(--muted);max-width:32ch}
-.lform__done .btn{margin-top:.6rem}
-.lform__close{position:absolute;z-index:3;top:max(1rem,env(safe-area-inset-top,0px));right:max(1rem,env(safe-area-inset-right,0px));
-  width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:#fff;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  transition:background .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
-.lform__close svg{width:18px;height:18px}
-.lform__close:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);transform:rotate(90deg)}
-/* Cellulaire : feuille plein écran, envoi collé en bas, hauteur = viewport visible (clavier) */
+.lf-done__title{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1;letter-spacing:-.03em;outline:none}
+.lf-done p{color:var(--muted);font-size:1.05rem;max-width:34ch}
+.lf-done .btn{margin-top:.6rem}
+/* Cellulaire : feuille plein écran, actions collées au-dessus du clavier */
 @media (max-width:768px){
   .lform{height:var(--lf-vh,100%)}
-  .lform__scroll{display:block;padding:0}
-  .lform__panel{max-width:none;min-height:100%;border-radius:0;border:0;display:flex;flex-direction:column;
-    background:linear-gradient(180deg,rgba(18,18,22,.9),rgba(10,10,11,.96));-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  .lform__wrap{padding:0;place-items:stretch}
+  .lform__panel{width:100%;height:100%;border-radius:0;border:0;
+    background:linear-gradient(180deg,rgba(16,16,20,.94),rgba(10,10,11,.98));-webkit-backdrop-filter:none;backdrop-filter:none;
+    box-shadow:none}
   .lform[open] .lform__panel{animation:lfSheet .45s cubic-bezier(.16,1,.3,1)}
-  .lform__body{flex:1;padding:max(4.6rem,calc(env(safe-area-inset-top,0px) + 4rem)) 16px 0}
-  .lform__foot{position:sticky;bottom:0;margin-top:1.4rem;padding:.9rem 16px max(1rem,env(safe-area-inset-bottom,0px));border-radius:0;
-    background:rgba(10,10,11,.94);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-  .lform__submit{font-size:.84rem;padding:1.1em 1.2em}
-  .lform__done{flex:1;align-content:center;padding-top:5rem}
-  .lform__close{top:max(.75rem,env(safe-area-inset-top,0px));right:max(.75rem,env(safe-area-inset-right,0px))}
+  .lf-head{padding:max(.75rem,env(safe-area-inset-top,0px)) 12px 0;grid-template-columns:48px 1fr 48px}
+  .lf-step{margin:0;padding:1.6rem 16px 1.5rem}
+  .lf-q{font-size:clamp(1.75rem,7.6vw,2.2rem)}
+  .lf-chips{grid-template-columns:1fr;gap:.7rem}
+  .lf-chip span{min-height:56px;font-size:1.05rem;border-radius:16px}
+  .lf-chip:hover span{transform:none}
+  .lf-grid{grid-template-columns:1fr}
+  .lf-tip{display:none}
+  .lf-foot{flex-wrap:nowrap;padding:.8rem 16px max(.9rem,env(safe-area-inset-bottom,0px));
+    background:rgba(10,10,11,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .lf-foot:has(.lf-alert:not(:empty)){flex-wrap:wrap}
+  .lf-next{flex:1;font-size:.84rem;padding:1.1em 1.2em}
+  .lf-next--send{min-width:0}
 }
 @keyframes lfSheet{from{transform:translateY(40px);opacity:0}}
+@media (max-width:768px) and (max-height:560px){.lf-q{font-size:1.5rem}}
+/* Mouvement réduit : fades instantanés, pas d'auto-advance (géré en JS) */
 @media (prefers-reduced-motion:reduce){
-  .lform[open],.lform[open] .lform__panel,.lform.is-anim .lf-field,.lf-check{animation:none}
+  .lform[open],.lform[open] .lform__panel,.lf-step.is-in,.lf-cascade > *,.lf-check,.lf-shake,.lf-chip input:checked + span.is-pop{animation:none}
+  .lf-step.is-out{transition:none;transform:none}
+  .lf-prog__bar,.lf-chip span{transition:none}
+  .lf-chip:hover span{transform:none}
   .lf-check path{animation:none;stroke-dashoffset:0}
 }
 </style>
@@ -2445,34 +2507,36 @@ textarea.lf-input{min-height:5.5em;resize:vertical}
 </footer>
 
 <!-- ====================== FORMULAIRE DE DEMANDE (modal, rempli par le script FORMULAIRES) ====================== -->
-<dialog class="lform" id="lform" aria-labelledby="lformTitle">
+<dialog class="lform" id="lform" aria-labelledby="lfQ">
   <div class="lform__scrim" aria-hidden="true"></div>
-  <div class="lform__scroll">
+  <div class="lform__wrap">
     <div class="lform__panel">
-      <form class="lform__form" novalidate>
-        <div class="lform__body">
-          <p class="eyebrow eyebrow--meta lform__eyebrow"></p>
-          <h2 class="lform__title" id="lformTitle"></h2>
-          <p class="lform__sub"></p>
-          <p class="lform__pick" hidden></p>
-          <div class="lform__fields"></div>
-          <div class="lf-hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="site_internet" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lf-prog" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="lf-prog__bar"></span></div>
+      <div class="lf-head">
+        <button type="button" class="lf-iconbtn lf-back" aria-label="Étape précédente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="lf-head__mid">
+          <p class="lf-eyebrow"></p>
+          <p class="lf-count" aria-live="polite"></p>
         </div>
-        <div class="lform__foot">
-          <p class="lform__alert" role="alert"></p>
-          <button type="submit" class="btn btn--solid lform__submit"><span class="lform__spin" aria-hidden="true"></span><span class="lform__submit-txt">Envoyer ma demande →</span></button>
-          <p class="lform__legal">Réponse en dedans de 24 h · Zéro spam</p>
+        <button type="button" class="lf-iconbtn lf-close" aria-label="Fermer le formulaire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <form class="lform__form" novalidate>
+        <div class="lf-stage"></div>
+        <div class="lf-hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="site_internet" tabindex="-1" autocomplete="off"></label></div>
+        <div class="lf-foot">
+          <p class="lf-alert" role="alert"></p>
+          <button type="button" class="lf-skip" hidden>Passer</button>
+          <button type="submit" class="btn btn--solid lf-next"><span class="lf-spin" aria-hidden="true"></span><span class="lf-next__txt">Continuer →</span></button>
         </div>
       </form>
-      <div class="lform__done" hidden>
+      <div class="lf-done" hidden>
         <span class="lf-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#8EC5FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h2 class="lform__done-title" tabindex="-1">Reçu!</h2>
-        <p>On te revient en dedans de 24&nbsp;h.</p>
-        <button type="button" class="btn btn--outline lform__ok">Fermer</button>
+        <h2 class="lf-done__title" tabindex="-1">Reçu!</h2>
+        <p>On te revient en dedans de 24&nbsp;h. Garde ton cell proche — la suite va vite.</p>
+        <button type="button" class="btn btn--outline lf-ok">Fermer</button>
       </div>
     </div>
   </div>
-  <button type="button" class="lform__close" aria-label="Fermer le formulaire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </dialog>
 
 <script>
@@ -3321,156 +3385,223 @@ const REALISATIONS = [
 </script>
 <script>
 /* ============================================================
-   FORMULAIRES DE DEMANDE — un formulaire par service, envoi vers George (Supabase)
+   FORMULAIRES DE DEMANDE — multi-étapes (une question à la fois), envoi vers George (Supabase)
    Tout CTA [data-form="general|site-web|pubs-meta|visibilite|template"] ouvre le modal.
    data-source → colonne source (hero-cta, nav, section-dev, template-{slug}…) · data-template → slug du modèle
    ============================================================ */
 (function(){
   "use strict";
 
-  /* --- Destinations --- */
+  /* --- Destination --- */
   var SUPABASE_URL = "https://lunvhohgaygzklmxfosf.supabase.co/rest/v1/site_leads";
   var SUPABASE_KEY = "sb_publishable_rA4185smc4EBHMt2gw7eUw_4juRevFj";
   var TIMEOUT = 15000;
 
-  /* --- Questions par service : ajouter/retirer une question = éditer ce tableau.
-     cle → clé snake_case dans reponses (George en fait le libellé) · type : chips | textarea | text
-     multiple:true → chips à choix multiples (array) · optionnel:true → pas obligatoire --- */
+  /* --- Questions par service : ajouter/retirer une question = éditer ce tableau (1 question = 1 étape).
+     cle → clé snake_case dans reponses (George en fait le libellé) · court → libellé du récap
+     type : chips | textarea · multiple:true → chips à choix multiples (array) · optionnel:true → bouton « Passer » --- */
   var FORMS = {
     "site-web": {
-      eyebrow:"// Site web", titre:"Ton site web, parlons-en.",
-      sous:"Quelques questions rapides pis on te revient avec un plan clair.",
+      eyebrow:"// Site web",
       questions:[
-        { cle:"a_deja_un_site", label:"As-tu déjà un site?", type:"chips", choix:["Oui, à refaire","Non, je pars de zéro"] },
-        { cle:"objectif_principal", label:"C'est quoi le but principal?", type:"chips", choix:["Avoir l'air pro","Générer des leads","Vendre en ligne"] },
-        { cle:"pourquoi_maintenant", label:"Pourquoi tu veux ça maintenant?", type:"textarea", optionnel:true, ph:"Ex. : on ouvre une 2e succursale, le site actuel nous fait honte…" }
+        { cle:"a_deja_un_site", court:"Site actuel", label:"As-tu déjà un site?", type:"chips", choix:["Oui, à refaire","Non, je pars de zéro"] },
+        { cle:"objectif_principal", court:"Objectif", label:"C'est quoi le but principal?", type:"chips", choix:["Avoir l'air pro","Générer des leads","Vendre en ligne"] },
+        { cle:"pourquoi_maintenant", court:"Pourquoi", label:"Pourquoi tu veux ça maintenant?", type:"textarea", optionnel:true, ph:"Ex. : on ouvre une 2e succursale, le site actuel nous fait honte…" }
       ]
     },
     "pubs-meta": {
-      eyebrow:"// Publicité Meta", titre:"Des pubs qui ramènent des clients.",
-      sous:"Dis-nous où t'en es — on regarde ça pis on te revient avec un plan.",
+      eyebrow:"// Publicité Meta",
       questions:[
-        { cle:"pubs_en_ce_moment", label:"Tu fais des pubs en ce moment?", type:"chips", choix:["Oui","Non","Déjà essayé, ça a pas marché"] },
-        { cle:"objectif_principal", label:"C'est quoi ton objectif #1?", type:"chips", choix:["Plus de clients","Plus de visibilité","Remplir mon agenda"] },
-        { cle:"pourquoi_maintenant", label:"Pourquoi maintenant?", type:"textarea", optionnel:true, ph:"Ex. : saison morte qui s'en vient, nouveau service à lancer…" }
+        { cle:"pubs_en_ce_moment", court:"Pubs", label:"Tu fais des pubs en ce moment?", type:"chips", choix:["Oui","Non","Déjà essayé, ça a pas marché"] },
+        { cle:"objectif_principal", court:"Objectif", label:"C'est quoi ton objectif #1?", type:"chips", choix:["Plus de clients","Plus de visibilité","Remplir mon agenda"] },
+        { cle:"pourquoi_maintenant", court:"Pourquoi", label:"Pourquoi maintenant?", type:"textarea", optionnel:true, ph:"Ex. : saison morte qui s'en vient, nouveau service à lancer…" }
       ]
     },
     "visibilite": {
-      eyebrow:"// Contenu & visibilité", titre:"Fais-toi voir.",
-      sous:"Des Reels qui font connaître ta business. Parle-nous de toi.",
+      eyebrow:"// Contenu & visibilité",
       questions:[
-        { cle:"situation_actuelle", label:"T'es sur les réseaux en ce moment?", type:"chips", choix:["Oui mais ça lève pas","Non pas vraiment","Oui ça va bien"] },
-        { cle:"ce_que_le_monde_doit_voir", label:"Qu'est-ce que tu veux que le monde voie?", type:"textarea", ph:"Ton monde, ton expertise, tes avant/après…" }
+        { cle:"situation_actuelle", court:"Réseaux", label:"T'es sur les réseaux en ce moment?", type:"chips", choix:["Oui mais ça lève pas","Non pas vraiment","Oui ça va bien"] },
+        { cle:"ce_que_le_monde_doit_voir", court:"À montrer", label:"Qu'est-ce que tu veux que le monde voie?", type:"textarea", ph:"Ton monde, ton expertise, tes avant/après…" }
       ]
     },
     "template": {
-      eyebrow:"// GNJ Web", titre:"Ce modèle-là, à ton nom.",
-      sous:"On le personnalise à ta business pis t'es en ligne en 48 h.",
+      eyebrow:"// GNJ Web",
       questions:[
-        { cle:"quand_en_ligne", label:"Quand est-ce que tu veux être en ligne?", type:"chips", choix:["Cette semaine","Ce mois-ci","Pas pressé"] }
+        { cle:"quand_en_ligne", court:"En ligne", label:"Quand est-ce que tu veux être en ligne?", type:"chips", choix:["Cette semaine","Ce mois-ci","Pas pressé"] }
       ]
     }
   };
-  // Formulaire général (nav, CTA final…) : on choisit le service d'abord
-  var GENERAL = { eyebrow:"// Nouveau projet", titre:"Parlez-nous de votre projet.", sous:"2 minutes. On te revient en dedans de 24 h." };
+  var GENERAL_EYEBROW = "// Nouveau projet";
   var SERVICE_CHOIX = [["site-web","Site web"],["pubs-meta","Pubs"],["visibilite","Contenu"]];
   var CONTACT = [
-    { cle:"prenom_nom", label:"Prénom et nom", type:"text", ac:"name", ph:"Marie Tremblay" },
-    { cle:"business", label:"Nom de la business", type:"text", ac:"organization", ph:"Ta business" },
-    { cle:"telephone", label:"Meilleur numéro de cell", type:"tel", ac:"tel", im:"tel", ph:"418 555-1234" },
-    { cle:"courriel", label:"Courriel", type:"email", ac:"email", im:"email", ph:"toi@business.ca" }
+    { cle:"prenom_nom", court:"Nom", label:"Prénom et nom", type:"text", ac:"name", ph:"Marie Tremblay" },
+    { cle:"business", court:"Business", label:"Nom de la business", type:"text", ac:"organization", ph:"Ta business" },
+    { cle:"telephone", court:"Cell", label:"Meilleur numéro de cell", type:"tel", ac:"tel", im:"tel", ph:"418 555-1234" },
+    { cle:"courriel", court:"Courriel", label:"Courriel", type:"email", ac:"email", im:"email", ph:"toi@business.ca" }
   ];
+  var SEC_PER_STEP = 8;     // estimé « encore ~X s »
+  var ADVANCE_DELAY = 260;  // chip cliquée → étape suivante
 
   var dlg = document.getElementById("lform");
   if (!dlg) return;
   var q = function(sel){ return dlg.querySelector(sel); };
-  var form = q(".lform__form"), fieldsEl = q(".lform__fields"), alertEl = q(".lform__alert");
-  var submitBtn = q(".lform__submit"), submitTxt = q(".lform__submit-txt"), done = q(".lform__done");
+  var form = q(".lform__form"), stage = q(".lf-stage"), foot = q(".lf-foot"), alertEl = q(".lf-alert");
+  var nextBtn = q(".lf-next"), nextTxt = q(".lf-next__txt"), skipBtn = q(".lf-skip"), backBtn = q(".lf-back");
+  var done = q(".lf-done"), prog = q(".lf-prog"), bar = q(".lf-prog__bar");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobile = window.matchMedia("(max-width:768px)");
 
   // État : conservé tant que la demande n'est pas envoyée (fermer/rouvrir ou échec = rien de perdu)
-  var ctx = { general:false, service:null, source:null, template:null, templateNom:null };
+  function freshCtx(){ return { general:false, service:null, source:null, template:null, templateNom:null, step:0 }; }
+  var ctx = freshCtx();
   var vals = {};
-  var uid = 0;
+  var moving = false, sending = false;
 
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function serviceLabel(s){ var p = SERVICE_CHOIX.filter(function(x){ return x[0] === s; })[0]; return p ? p[1] : s; }
 
-  /* --- Rendu --- */
-  function fieldHTML(f, i){
-    var id = "lf-" + f.cle, err = '<p class="lf-err" id="' + id + '-err"></p>', st = ' style="--i:' + i + '"';
-    var opt = f.optionnel ? ' <span class="lf-opt">(optionnel)</span>' : "";
-    if (f.type === "chips"){
-      var cur = vals[f.cle];
-      return '<fieldset class="lf-field"' + st + '><legend class="lf-label">' + esc(f.label) + opt + '</legend>' +
-        '<div class="lf-chips" data-cle="' + f.cle + '" aria-describedby="' + id + '-err">' +
-        f.choix.map(function(c){
-          var on = f.multiple ? (cur || []).indexOf(c) > -1 : cur === c;
-          return '<label class="lf-chip"><input type="' + (f.multiple ? "checkbox" : "radio") + '" name="' + f.cle + '" value="' + esc(c) + '"' + (on ? " checked" : "") + '><span>' + esc(c) + '</span></label>';
-        }).join("") + '</div>' + err + '</fieldset>';
-    }
-    var v = vals[f.cle] || "";
-    var attrs = ' id="' + id + '" name="' + f.cle + '" class="lf-input" aria-describedby="' + id + '-err"' +
-      (f.ac ? ' autocomplete="' + f.ac + '"' : "") + (f.im ? ' inputmode="' + f.im + '"' : "") +
-      (f.ph ? ' placeholder="' + esc(f.ph) + '"' : "") + (f.optionnel ? "" : " required");
-    var input = f.type === "textarea"
-      ? '<textarea' + attrs + ' rows="3" maxlength="1000">' + esc(v) + '</textarea>'
-      : '<input type="' + f.type + '"' + attrs + ' value="' + esc(v) + '"' + (f.type === "text" ? ' autocapitalize="words"' : "") + ' maxlength="160">';
-    return '<div class="lf-field"' + st + '><label class="lf-label" for="' + id + '">' + esc(f.label) + opt + '</label>' + input + err + '</div>';
-  }
-
-  function render(animate){
-    var def = ctx.service ? FORMS[ctx.service] : null;
-    var head = ctx.general ? GENERAL : def;
-    q(".lform__eyebrow").textContent = head.eyebrow;
-    q(".lform__title").textContent = head.titre;
-    q(".lform__sub").textContent = head.sous;
-    var pick = q(".lform__pick");
-    pick.hidden = ctx.service !== "template";
-    pick.textContent = ctx.service === "template" ? "Modèle choisi : " + (ctx.templateNom || ctx.template) : "";
-
+  /* --- Étapes --- */
+  function steps(){
     var list = [];
-    if (ctx.general) list.push({ cle:"service", label:"Ça concerne quoi?", type:"chips", choix:SERVICE_CHOIX.map(function(s){ return s[1]; }) });
-    if (def) list = list.concat(def.questions, CONTACT);
-    var html = "";
-    list.forEach(function(f, i){ html += fieldHTML(f, i); });
-    fieldsEl.innerHTML = html;
-    q(".lform__foot").hidden = !def;
-    if (animate && !reduce){ dlg.classList.remove("is-anim"); void dlg.offsetWidth; dlg.classList.add("is-anim"); }
-  }
-
-  function currentFields(){
-    var def = ctx.service ? FORMS[ctx.service] : null;
-    return def ? def.questions.concat(CONTACT) : [];
-  }
-
-  /* --- Saisie : l'état suit chaque champ --- */
-  form.addEventListener("input", function(e){
-    var t = e.target;
-    if (!t.name || t.name === "site_internet" || t.type === "radio" || t.type === "checkbox") return;
-    vals[t.name] = t.value;
-    if (t.getAttribute("aria-invalid") === "true") setErr(t.name, "");
-  });
-  form.addEventListener("change", function(e){
-    var t = e.target;
-    if (t.type !== "radio" && t.type !== "checkbox") return;
-    if (t.name === "service"){
-      var pair = SERVICE_CHOIX.filter(function(s){ return s[1] === t.value; })[0];
-      vals.service = t.value;
-      ctx.service = pair[0];
-      alertEl.textContent = "";
-      render(true);
-      var first = fieldsEl.querySelectorAll(".lf-field")[1];
-      if (first && mobile.matches) first.scrollIntoView({block:"start", behavior:reduce ? "auto" : "smooth"});
-      return;
+    if (ctx.general) list.push({ kind:"service" });
+    if (ctx.service){
+      FORMS[ctx.service].questions.forEach(function(f){ list.push({ kind:"q", f:f }); });
+      list.push({ kind:"contact" }, { kind:"recap" });
     }
-    if (t.type === "checkbox"){
-      vals[t.name] = Array.prototype.map.call(form.querySelectorAll('input[name="' + t.name + '"]:checked'), function(i){ return i.value; });
-    } else vals[t.name] = t.value;
-    setErr(t.name, "");
-  });
+    return list;
+  }
+  function totalSteps(){
+    // Service pas encore choisi : estimé avec le parcours le plus long
+    if (ctx.service) return steps().length;
+    var max = 0;
+    SERVICE_CHOIX.forEach(function(s){ max = Math.max(max, FORMS[s[0]].questions.length); });
+    return 1 + max + 2;
+  }
+  function filled(v){ return Array.isArray(v) ? v.length > 0 : !!String(v || "").trim(); }
 
-  /* --- Validation --- */
+  /* --- Rendu d'une étape --- */
+  function chipsHTML(name, choix, cur, multiple){
+    return '<div class="lf-chips lf-cascade" role="' + (multiple ? "group" : "radiogroup") + '" aria-labelledby="lfQ">' +
+      choix.map(function(c, i){
+        var on = multiple ? (cur || []).indexOf(c) > -1 : cur === c;
+        return '<label class="lf-chip" style="--i:' + i + '"><input type="' + (multiple ? "checkbox" : "radio") + '" name="' + name + '" value="' + esc(c) + '"' + (on ? " checked" : "") + '><span>' + esc(c) + '</span></label>';
+      }).join("") + '</div>';
+  }
+  function inputHTML(f, i){
+    var id = "lf-" + f.cle, v = vals[f.cle] || "";
+    return '<div class="lf-field" style="--i:' + i + '"><label class="lf-label" for="' + id + '">' + esc(f.label) + '</label>' +
+      '<input type="' + f.type + '" id="' + id + '" name="' + f.cle + '" class="lf-input" aria-describedby="' + id + '-err" required maxlength="160"' +
+      (f.ac ? ' autocomplete="' + f.ac + '"' : "") + (f.im ? ' inputmode="' + f.im + '"' : "") + (f.type === "text" ? ' autocapitalize="words"' : "") +
+      ' placeholder="' + esc(f.ph) + '" value="' + esc(v) + '"><p class="lf-err" id="' + id + '-err"></p></div>';
+  }
+
+  function stepHTML(st){
+    var kicker = "", title = "", hint = "", body = "";
+    var isFirst = ctx.step === 0;
+    if (isFirst && ctx.service === "template") kicker = '<p class="lf-kicker">Modèle choisi : ' + esc(ctx.templateNom || ctx.template) + '</p>';
+    if (st.kind === "service"){
+      title = "Ça concerne quoi?";
+      hint = "Choisis un service — les questions s'adaptent à ton projet.";
+      body = chipsHTML("service", SERVICE_CHOIX.map(function(s){ return s[1]; }), ctx.service ? serviceLabel(ctx.service) : null);
+    } else if (st.kind === "q"){
+      var f = st.f;
+      title = f.label;
+      if (f.type === "chips"){
+        hint = f.multiple ? "Choisis tout ce qui s'applique." : "";
+        body = chipsHTML(f.cle, f.choix, vals[f.cle], f.multiple);
+      } else {
+        hint = f.optionnel ? "Optionnel — mais ça nous aide à arriver préparés." : "Quelques mots suffisent.";
+        body = '<div class="lf-cascade"><textarea id="lf-' + f.cle + '" name="' + f.cle + '" class="lf-input" rows="4" maxlength="1000" aria-labelledby="lfQ" aria-describedby="lf-' + f.cle + '-err"' +
+          (f.optionnel ? "" : " required") + ' placeholder="' + esc(f.ph) + '">' + esc(vals[f.cle] || "") + '</textarea></div>' +
+          '<p class="lf-tip"><kbd>Entrée</kbd> pour continuer · <kbd>Maj</kbd>+<kbd>Entrée</kbd> nouvelle ligne</p>';
+      }
+    } else if (st.kind === "contact"){
+      title = "Où on te rejoint?";
+      hint = "On te texte ou on t'appelle en dedans de 24 h. Zéro spam.";
+      body = '<div class="lf-grid lf-cascade">' + CONTACT.map(inputHTML).join("") + '</div>';
+    } else {
+      title = "Parfait. On t'envoie ça?";
+      hint = "Un dernier coup d'œil — tu peux revenir en arrière avec ←.";
+      var items = [["Service", ctx.service === "template" ? "Site web — modèle " + (ctx.templateNom || ctx.template) : serviceLabel(ctx.service)]];
+      FORMS[ctx.service].questions.forEach(function(f){
+        var v = vals[f.cle];
+        if (filled(v)) items.push([f.court, Array.isArray(v) ? v.join(", ") : String(v).trim()]);
+      });
+      CONTACT.forEach(function(f){ items.push([f.court, String(vals[f.cle] || "").trim()]); });
+      body = '<ul class="lf-recap lf-cascade">' + items.map(function(it, i){
+        var txt = it[1].length > 90 ? it[1].slice(0, 87) + "…" : it[1];
+        return '<li style="--i:' + i + '"><b>' + esc(it[0]) + '</b>' + esc(txt) + '</li>';
+      }).join("") + '</ul>';
+    }
+    return kicker + '<h2 class="lf-q" id="lfQ" tabindex="-1">' + esc(title) + '</h2>' +
+      (hint ? '<p class="lf-hint">' + esc(hint) + '</p>' : "") +
+      '<div class="lf-body">' + body + '<p class="lf-err lf-step-err" role="alert"></p></div>';
+  }
+
+  function current(){ return steps()[ctx.step]; }
+
+  function updateChrome(){
+    var st = current(), total = totalSteps(), n = ctx.step + 1;
+    var head = ctx.service ? FORMS[ctx.service].eyebrow : GENERAL_EYEBROW;
+    if (ctx.general && ctx.step === 0) head = GENERAL_EYEBROW;
+    q(".lf-eyebrow").textContent = head;
+    var left = (total - n) * SEC_PER_STEP;
+    q(".lf-count").textContent = st.kind === "recap" ? "Dernière étape · " + n + " de " + total
+      : n + " de " + total + " · encore ~" + Math.max(10, Math.round(left / 10) * 10) + " s";
+    var p = n / (total + 1);
+    bar.style.setProperty("--p", p.toFixed(3));
+    prog.setAttribute("aria-valuenow", Math.round(p * 100));
+    backBtn.hidden = ctx.step === 0;
+
+    // Pied : Continuer / Passer / Envoyer
+    var isChips = st.kind === "service" || (st.kind === "q" && st.f.type === "chips");
+    var cle = st.kind === "service" ? "service" : st.f && st.f.cle;
+    var hasVal = st.kind === "service" ? !!ctx.service : (cle ? filled(vals[cle]) : false);
+    var showNext = !isChips || reduce || hasVal || (st.f && st.f.multiple);
+    nextBtn.hidden = !showNext;
+    nextBtn.classList.toggle("lf-next--send", st.kind === "recap");
+    if (!sending) nextTxt.textContent = st.kind === "recap" ? (nextBtn.dataset.retry ? "Réessayer l'envoi →" : "Envoyer ma demande →") : "Continuer →";
+    skipBtn.hidden = !(st.kind === "q" && st.f.type !== "chips" && st.f.optionnel);
+    if (st.kind !== "recap") alertEl.textContent = "";
+    foot.hidden = !showNext && skipBtn.hidden && !alertEl.textContent;
+  }
+
+  function focusStep(){
+    var first = stage.querySelector(".lf-input");
+    if (first){
+      if (first.getAttribute("aria-invalid") !== "true"){
+        var empty = Array.prototype.filter.call(stage.querySelectorAll(".lf-input"), function(i){ return !i.value; })[0];
+        if (empty) first = empty;
+      }
+      first.focus({preventScroll:true});
+    } else {
+      var h = stage.querySelector(".lf-q"); if (h) h.focus({preventScroll:true});
+    }
+  }
+
+  function show(dir, animate){
+    var old = stage.querySelector(".lf-step");
+    var build = function(){
+      var el = document.createElement("div");
+      el.className = "lf-step" + (animate && !reduce ? " is-in" : "");
+      el.style.setProperty("--dir", dir < 0 ? -1 : 1);
+      el.innerHTML = stepHTML(current());
+      stage.textContent = "";
+      stage.appendChild(el);
+      stage.scrollTop = 0;
+      updateChrome();
+      focusStep();
+      moving = false;
+    };
+    if (old && animate && !reduce){
+      moving = true;
+      old.style.setProperty("--dir", dir < 0 ? -1 : 1);
+      old.classList.add("is-out");
+      setTimeout(build, 190);
+    } else build();
+  }
+
+  /* --- Validation d'une étape --- */
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function phoneDigits(v){
     var d = String(v || "").replace(/\D/g, "");
@@ -3479,33 +3610,131 @@ const REALISATIONS = [
   }
   function formatPhone(d){ return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6); }
 
-  function setErr(cle, msg){
-    var errEl = dlg.querySelector("#lf-" + cle + "-err");
-    var target = dlg.querySelector('.lf-chips[data-cle="' + cle + '"]') || dlg.querySelector("#lf-" + cle);
-    if (errEl) errEl.textContent = msg;
-    if (target){ if (msg) target.setAttribute("aria-invalid", "true"); else target.removeAttribute("aria-invalid"); }
+  function shake(el){
+    if (!el || reduce) return;
+    el.classList.remove("lf-shake"); void el.offsetWidth; el.classList.add("lf-shake");
+  }
+  function setFieldErr(cle, msg){
+    var input = stage.querySelector("#lf-" + cle), err = stage.querySelector("#lf-" + cle + "-err");
+    if (err) err.textContent = msg;
+    if (input){ if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid"); }
   }
 
-  function validate(){
-    var firstBad = null;
-    currentFields().forEach(function(f){
-      var v = vals[f.cle], msg = "";
-      var empty = Array.isArray(v) ? !v.length : !String(v || "").trim();
-      if (empty && !f.optionnel) msg = f.type === "chips" ? "Choisis une option." : "Ce champ est requis.";
-      else if (!empty && f.cle === "courriel" && !EMAIL_RE.test(String(v).trim())) msg = "Ce courriel a pas l'air valide.";
-      else if (!empty && f.cle === "telephone" && phoneDigits(v).length !== 10) msg = "Entre un numéro à 10 chiffres (ex. 418 555-1234).";
-      setErr(f.cle, msg);
-      if (msg && !firstBad) firstBad = f;
-    });
-    return firstBad;
+  function validateStep(){
+    var st = current(), stepErr = stage.querySelector(".lf-step-err"), body = stage.querySelector(".lf-body");
+    stepErr.textContent = "";
+    if (st.kind === "service"){
+      if (ctx.service) return true;
+      stepErr.textContent = "Choisis un service pour continuer."; shake(body); return false;
+    }
+    if (st.kind === "q"){
+      var f = st.f;
+      if (f.optionnel || filled(vals[f.cle])){ setFieldErr(f.cle, ""); return true; }
+      stepErr.textContent = f.type === "chips" ? "Choisis une option pour continuer." : "Écris-nous quelques mots pour continuer.";
+      if (f.type !== "chips"){ var ta = stage.querySelector("#lf-" + f.cle); ta.setAttribute("aria-invalid", "true"); ta.focus(); }
+      shake(body); return false;
+    }
+    if (st.kind === "contact"){
+      var firstBad = null;
+      CONTACT.forEach(function(f){
+        var v = vals[f.cle], msg = "";
+        if (!filled(v)) msg = "Ce champ est requis.";
+        else if (f.cle === "courriel" && !EMAIL_RE.test(String(v).trim())) msg = "Ce courriel a pas l'air valide.";
+        else if (f.cle === "telephone" && phoneDigits(v).length !== 10) msg = "Entre un numéro à 10 chiffres (ex. 418 555-1234).";
+        setFieldErr(f.cle, msg);
+        if (msg && !firstBad) firstBad = f.cle;
+      });
+      if (firstBad){
+        var el = stage.querySelector("#lf-" + firstBad);
+        el.focus({preventScroll:true});
+        el.closest(".lf-field").scrollIntoView({block:"center", behavior:reduce ? "auto" : "smooth"});
+        shake(el.closest(".lf-field"));
+        return false;
+      }
+    }
+    return true;
   }
 
-  function focusField(f){
-    var el = f.type === "chips" ? dlg.querySelector('input[name="' + f.cle + '"]') : dlg.querySelector("#lf-" + f.cle);
-    if (!el) return;
-    el.focus({preventScroll:true});
-    el.closest(".lf-field").scrollIntoView({block:"center", behavior:reduce ? "auto" : "smooth"});
+  function next(){
+    if (moving || sending) return;
+    var st = current();
+    if (st.kind === "recap"){ send(); return; }
+    if (!validateStep()) return;
+    ctx.step++;
+    show(1, true);
   }
+  function back(){
+    if (moving || sending || ctx.step === 0) return;
+    ctx.step--;
+    show(-1, true);
+  }
+
+  /* --- Saisie --- */
+  form.addEventListener("input", function(e){
+    var t = e.target;
+    if (!t.name || t.name === "site_internet" || t.type === "radio" || t.type === "checkbox") return;
+    vals[t.name] = t.value;
+    if (t.getAttribute("aria-invalid") === "true"){ setFieldErr(t.name, ""); }
+    var se = stage.querySelector(".lf-step-err"); if (se) se.textContent = "";
+  });
+
+  function pickService(label){
+    var pair = SERVICE_CHOIX.filter(function(s){ return s[1] === label; })[0];
+    if (ctx.service !== pair[0]){
+      // Nouveau service : on garde les coordonnées, pas les réponses de l'autre service
+      var keep = {};
+      CONTACT.forEach(function(f){ if (vals[f.cle]) keep[f.cle] = vals[f.cle]; });
+      vals = keep;
+      ctx.service = pair[0];
+    }
+  }
+
+  // Chip : sélection + passage automatique (click = fonctionne aussi si déjà cochée)
+  form.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.tagName !== "INPUT" || (t.type !== "radio" && t.type !== "checkbox")) return;
+    if (t.type === "checkbox"){
+      vals[t.name] = Array.prototype.map.call(stage.querySelectorAll('input[name="' + t.name + '"]:checked'), function(i){ return i.value; });
+      updateChrome(); return;
+    }
+    if (t.name === "service") pickService(t.value); else vals[t.name] = t.value;
+    var se = stage.querySelector(".lf-step-err"); if (se) se.textContent = "";
+    var span = t.nextElementSibling;
+    span.classList.remove("is-pop"); void span.offsetWidth; span.classList.add("is-pop");
+    updateChrome();
+    if (reduce || moving) return;           // mouvement réduit : pas d'auto-advance, bouton Continuer
+    moving = true;
+    setTimeout(function(){ moving = false; next(); }, ADVANCE_DELAY);
+  });
+
+  // Entrée : avance (textarea : Maj+Entrée = nouvelle ligne)
+  form.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" || e.isComposing) return;
+    var t = e.target;
+    if (t.tagName === "TEXTAREA" && e.shiftKey) return;
+    if (t.tagName === "TEXTAREA" || t.tagName === "INPUT"){
+      e.preventDefault();
+      next();
+    }
+  });
+  form.addEventListener("submit", function(e){ e.preventDefault(); next(); });
+  skipBtn.addEventListener("click", function(){
+    var st = current();
+    if (st.kind === "q") delete vals[st.f.cle];
+    if (moving) return;
+    ctx.step++; show(1, true);
+  });
+  backBtn.addEventListener("click", back);
+
+  // Cellulaire : swipe vers la droite = retour
+  var sx = null, sy = 0;
+  stage.addEventListener("touchstart", function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, {passive:true});
+  stage.addEventListener("touchend", function(e){
+    if (sx === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = Math.abs(t.clientY - sy);
+    sx = null;
+    if (dx > 80 && dy < 50) back();
+  }, {passive:true});
 
   /* --- Envoi --- */
   function withTimeout(url, opts){
@@ -3519,7 +3748,7 @@ const REALISATIONS = [
     var reponses = {};
     FORMS[ctx.service].questions.forEach(function(f){
       var v = vals[f.cle];
-      if (Array.isArray(v) ? v.length : String(v || "").trim()) reponses[f.cle] = Array.isArray(v) ? v.slice() : String(v).trim();
+      if (filled(v)) reponses[f.cle] = Array.isArray(v) ? v.slice() : String(v).trim();
     });
     return {
       service: ctx.service,
@@ -3541,45 +3770,42 @@ const REALISATIONS = [
     }).then(function(r){ if (r.status !== 201) throw new Error("Supabase HTTP " + r.status); });
   }
 
-  var sending = false;
   function setBusy(on){
     sending = on;
-    if (on) submitBtn.setAttribute("aria-busy", "true"); else submitBtn.removeAttribute("aria-busy");
-    submitTxt.textContent = on ? "Envoi en cours…" : (submitBtn.dataset.retry ? "Réessayer l'envoi →" : "Envoyer ma demande →");
+    if (on) nextBtn.setAttribute("aria-busy", "true"); else nextBtn.removeAttribute("aria-busy");
+    nextTxt.textContent = on ? "Envoi en cours…" : (nextBtn.dataset.retry ? "Réessayer l'envoi →" : "Envoyer ma demande →");
   }
 
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    if (sending || !ctx.service) return;
+  function send(){
     alertEl.textContent = "";
-    var bad = validate();
-    if (bad){ focusField(bad); return; }
-
     // Honeypot rempli = robot : aucun envoi vers George, faux succès
     if (form.elements.site_internet.value){ showDone(); return; }
-
     var lead = buildLead();
     setBusy(true);
     sendSupabase(lead).then(function(){
-      delete submitBtn.dataset.retry;
+      delete nextBtn.dataset.retry;
       setBusy(false);
       showDone();
     }, function(err){
       console.warn("[formulaire] envoi George (Supabase) échoué :", err && err.message || err);
-      submitBtn.dataset.retry = "1";
+      nextBtn.dataset.retry = "1";
       setBusy(false);
       alertEl.innerHTML = "Oups, l'envoi a pas passé. Vérifie ta connexion pis réessaie — tes réponses sont gardées. " +
         'Sinon, écris-nous à <a href="mailto:contact@gnjmedia.ca">contact@gnjmedia.ca</a>.';
+      foot.hidden = false;
+      shake(nextBtn);
     });
-  });
+  }
 
   function showDone(){
     form.hidden = true;
     done.hidden = false;
+    backBtn.hidden = true;
+    bar.style.setProperty("--p", "1");
+    prog.setAttribute("aria-valuenow", 100);
+    q(".lf-count").textContent = "Demande envoyée";
     vals = {};
-    var t = done.querySelector(".lform__done-title");
-    t.focus({preventScroll:true});
-    q(".lform__scroll").scrollTop = 0;
+    done.querySelector(".lf-done__title").focus({preventScroll:true});
   }
 
   /* --- Ouverture / fermeture (même mécanique que les autres modals) --- */
@@ -3603,10 +3829,11 @@ const REALISATIONS = [
     var general = !FORMS[service];
     var sameCtx = ctx.general === general && (general || ctx.service === service) && ctx.template === (template || null);
     if (!sameCtx){
-      // Changement de formulaire : on garde les coordonnées déjà tapées, pas les réponses de l'autre service
+      // Autre formulaire : on garde les coordonnées déjà tapées, on repart à la 1re étape
       var keep = {};
       CONTACT.forEach(function(f){ if (vals[f.cle]) keep[f.cle] = vals[f.cle]; });
       vals = keep;
+      ctx = freshCtx();
       ctx.general = general;
       ctx.service = general ? null : service;
     }
@@ -3615,7 +3842,6 @@ const REALISATIONS = [
     ctx.templateNom = templateNom || null;
     form.hidden = false; done.hidden = true;
     alertEl.textContent = "";
-    render(true);
     if (!dlg.open){
       opener = document.activeElement;
       lockScroll();
@@ -3624,29 +3850,27 @@ const REALISATIONS = [
       isOpen = true;
       syncViewport();
     }
-    q(".lform__scroll").scrollTop = 0;
-    q(".lform__close").focus({preventScroll:true});
+    show(1, false);                         // reprend à l'étape où on était rendu
   };
 
   function cleanup(){
     if (!isOpen) return;
-    isOpen = false;
-    dlg.classList.remove("is-anim");
+    isOpen = false; moving = false;
     document.body.classList.remove("form-open");
     unlockScroll();
-    if (!done.hidden){ ctx = { general:false, service:null, source:null, template:null, templateNom:null }; }
+    if (!done.hidden) ctx = freshCtx();     // envoyé : prochaine ouverture repart à zéro
     if (opener && opener.focus) opener.focus({preventScroll:true});
   }
   function closeForm(){ if (dlg.open) dlg.close(); cleanup(); }
   dlg.addEventListener("close", cleanup);
-  q(".lform__close").addEventListener("click", closeForm);
-  q(".lform__ok").addEventListener("click", closeForm);
+  q(".lf-close").addEventListener("click", closeForm);
+  q(".lf-ok").addEventListener("click", closeForm);
   var downOnBackdrop = false;
-  function isBackdrop(t){ return t === dlg || t.classList.contains("lform__scroll") || t.classList.contains("lform__scrim"); }
+  function isBackdrop(t){ return t === dlg || t.classList.contains("lform__wrap") || t.classList.contains("lform__scrim"); }
   dlg.addEventListener("pointerdown", function(e){ downOnBackdrop = isBackdrop(e.target); });
   dlg.addEventListener("click", function(e){ if (downOnBackdrop && isBackdrop(e.target)) closeForm(); downOnBackdrop = false; });
 
-  /* --- Cellulaire : le champ actif reste visible au-dessus du clavier --- */
+  /* --- Cellulaire : la feuille suit le viewport visible, le champ actif reste au-dessus du clavier --- */
   function syncViewport(){
     var vv = window.visualViewport;
     if (!vv || !mobile.matches){ dlg.style.removeProperty("--lf-vh"); return; }
