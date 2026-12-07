@@ -3321,7 +3321,7 @@ const REALISATIONS = [
 </script>
 <script>
 /* ============================================================
-   FORMULAIRES DE DEMANDE — un formulaire par service, double envoi (Web3Forms + George/Supabase)
+   FORMULAIRES DE DEMANDE — un formulaire par service, envoi vers George (Supabase)
    Tout CTA [data-form="general|site-web|pubs-meta|visibilite|template"] ouvre le modal.
    data-source → colonne source (hero-cta, nav, section-dev, template-{slug}…) · data-template → slug du modèle
    ============================================================ */
@@ -3329,8 +3329,6 @@ const REALISATIONS = [
   "use strict";
 
   /* --- Destinations --- */
-  var WEB3FORMS_URL = "https://api.web3forms.com/submit";
-  var WEB3FORMS_KEY = "TA_CLE_ICI";   // ← clé d'accès Web3Forms (web3forms.com → Create Access Key)
   var SUPABASE_URL = "https://lunvhohgaygzklmxfosf.supabase.co/rest/v1/site_leads";
   var SUPABASE_KEY = "sb_publishable_rA4185smc4EBHMt2gw7eUw_4juRevFj";
   var TIMEOUT = 15000;
@@ -3340,7 +3338,7 @@ const REALISATIONS = [
      multiple:true → chips à choix multiples (array) · optionnel:true → pas obligatoire --- */
   var FORMS = {
     "site-web": {
-      eyebrow:"// Site web", titre:"Ton site web, parlons-en.", sujet:"LEAD SITE WEB",
+      eyebrow:"// Site web", titre:"Ton site web, parlons-en.",
       sous:"Quelques questions rapides pis on te revient avec un plan clair.",
       questions:[
         { cle:"a_deja_un_site", label:"As-tu déjà un site?", type:"chips", choix:["Oui, à refaire","Non, je pars de zéro"] },
@@ -3349,7 +3347,7 @@ const REALISATIONS = [
       ]
     },
     "pubs-meta": {
-      eyebrow:"// Publicité Meta", titre:"Des pubs qui ramènent des clients.", sujet:"LEAD PUBS META",
+      eyebrow:"// Publicité Meta", titre:"Des pubs qui ramènent des clients.",
       sous:"Dis-nous où t'en es — on regarde ça pis on te revient avec un plan.",
       questions:[
         { cle:"pubs_en_ce_moment", label:"Tu fais des pubs en ce moment?", type:"chips", choix:["Oui","Non","Déjà essayé, ça a pas marché"] },
@@ -3358,7 +3356,7 @@ const REALISATIONS = [
       ]
     },
     "visibilite": {
-      eyebrow:"// Contenu & visibilité", titre:"Fais-toi voir.", sujet:"LEAD VISIBILITÉ",
+      eyebrow:"// Contenu & visibilité", titre:"Fais-toi voir.",
       sous:"Des Reels qui font connaître ta business. Parle-nous de toi.",
       questions:[
         { cle:"situation_actuelle", label:"T'es sur les réseaux en ce moment?", type:"chips", choix:["Oui mais ça lève pas","Non pas vraiment","Oui ça va bien"] },
@@ -3366,7 +3364,7 @@ const REALISATIONS = [
       ]
     },
     "template": {
-      eyebrow:"// GNJ Web", titre:"Ce modèle-là, à ton nom.", sujet:"LEAD TEMPLATE",
+      eyebrow:"// GNJ Web", titre:"Ce modèle-là, à ton nom.",
       sous:"On le personnalise à ta business pis t'es en ligne en 48 h.",
       questions:[
         { cle:"quand_en_ligne", label:"Quand est-ce que tu veux être en ligne?", type:"chips", choix:["Cette semaine","Ce mois-ci","Pas pressé"] }
@@ -3543,37 +3541,6 @@ const REALISATIONS = [
     }).then(function(r){ if (r.status !== 201) throw new Error("Supabase HTTP " + r.status); });
   }
 
-  function sendWeb3Forms(lead){
-    if (!WEB3FORMS_KEY || WEB3FORMS_KEY === "TA_CLE_ICI") return Promise.reject(new Error("Web3Forms : clé d'accès pas configurée"));
-    var def = FORMS[lead.service];
-    var payload = {
-      access_key: WEB3FORMS_KEY,
-      subject: def.sujet + (lead.template ? " (" + lead.template + ")" : "") + " — " + lead.prenom_nom,
-      from_name: "Site GNJ Média",
-      replyto: lead.courriel,
-      "Prénom et nom": lead.prenom_nom,
-      "Business": lead.business,
-      "Téléphone": lead.telephone,
-      "Courriel": lead.courriel,
-      "Service": lead.service,
-      "Source": lead.source || "—"
-    };
-    if (lead.template) payload["Template"] = lead.template;
-    def.questions.forEach(function(f){
-      var v = lead.reponses[f.cle];
-      payload[f.label] = v == null ? "—" : (Array.isArray(v) ? v.join(", ") : v);
-    });
-    return withTimeout(WEB3FORMS_URL, {
-      method:"POST",
-      headers:{ "Content-Type":"application/json", Accept:"application/json" },
-      body:JSON.stringify(payload)
-    }).then(function(r){
-      return r.json().catch(function(){ return {}; }).then(function(j){
-        if (!r.ok || !j.success) throw new Error("Web3Forms HTTP " + r.status + (j.message ? " — " + j.message : ""));
-      });
-    });
-  }
-
   var sending = false;
   function setBusy(on){
     sending = on;
@@ -3588,16 +3555,17 @@ const REALISATIONS = [
     var bad = validate();
     if (bad){ focusField(bad); return; }
 
-    // Honeypot rempli = robot : aucun envoi (ni courriel ni George), faux succès
+    // Honeypot rempli = robot : aucun envoi vers George, faux succès
     if (form.elements.site_internet.value){ showDone(); return; }
 
     var lead = buildLead();
     setBusy(true);
-    Promise.allSettled([sendWeb3Forms(lead), sendSupabase(lead)]).then(function(res){
-      var names = ["Web3Forms", "George (Supabase)"];
-      var ok = res.some(function(r){ return r.status === "fulfilled"; });
-      res.forEach(function(r, i){ if (r.status === "rejected") console.warn("[formulaire] envoi " + names[i] + " échoué :", r.reason && r.reason.message || r.reason); });
-      if (ok){ delete submitBtn.dataset.retry; setBusy(false); showDone(); return; }
+    sendSupabase(lead).then(function(){
+      delete submitBtn.dataset.retry;
+      setBusy(false);
+      showDone();
+    }, function(err){
+      console.warn("[formulaire] envoi George (Supabase) échoué :", err && err.message || err);
       submitBtn.dataset.retry = "1";
       setBusy(false);
       alertEl.innerHTML = "Oups, l'envoi a pas passé. Vérifie ta connexion pis réessaie — tes réponses sont gardées. " +
