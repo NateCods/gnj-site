@@ -806,61 +806,6 @@ body.form-open .nav{opacity:0;pointer-events:none}
 .link-mono:hover{color:#fff;gap:.85em}
 
 /* ============================================================
-   ÉQUIPE (crème)
-   ============================================================ */
-/* Équipe : visible par défaut, aucune dépendance au JS (pas de reveal, pas d'anim de section) */
-.team{color:#fff;position:relative;z-index:1;overflow:hidden;opacity:1}
-.team .mate,.team__grid > li{opacity:1;transform:none;visibility:visible}
-.team::after{transform:none}
-/* Grille blueprint discrète */
-.team::before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
-  background-size:var(--grid) var(--grid);
-}
-.team__waves{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.13;pointer-events:none}
-.team__waves path{fill:none;stroke:#1877F2;stroke-width:1.5;vector-effect:non-scaling-stroke}
-.team .wrap{z-index:1}
-.team .section__head{max-width:none;margin-inline:auto;text-align:center}
-.team .section__title{margin:0;text-align:center}
-.team__sub{margin:1rem auto 0;max-width:46ch;text-align:center;font-size:clamp(1rem,.4vw + .9rem,1.15rem);line-height:1.6;color:rgba(255,255,255,.84)}
-.team__grid{list-style:none;width:100%;margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,2.6vw,2.2rem);margin-top:clamp(2.6rem,5vw,4rem)}
-.team__cta{display:flex;justify-content:center;margin-top:clamp(2.5rem,5vw,4rem)}
-/* Fiche profil */
-.mate{position:relative;width:100%;max-width:100%;min-width:0;margin-inline:auto;height:100%;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.045));
-  border:1px solid rgba(255,255,255,.2);
-  box-shadow:var(--elev-blue);
-  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
-@media (hover:hover){
-  .mate:hover{transform:translateY(-6px);border-color:rgba(24,119,242,.7);box-shadow:var(--elev-blue-hi)}
-  .mate:hover .mate__photo img{transform:scale(1.04)}
-}
-.mate__photo{position:relative;flex:none;min-width:0;margin:10px 10px 0;aspect-ratio:4/4.3;height:auto;max-height:560px;border-radius:16px;overflow:hidden;background:#151517;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.mate::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;z-index:4;background:linear-gradient(90deg,transparent,rgba(142,197,255,.75),transparent)}
-.mate__photo img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
-/* Repli si aspect-ratio non supporté (iOS < 15) : hauteur réservée par padding */
-@supports not (aspect-ratio:1){.mate__photo::before{content:"";display:block;padding-top:107.5%}}
-.mate__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,10,11,.72));pointer-events:none}
-.mate__badges{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;align-items:center;gap:.45rem}
-.mate__num{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.16em;color:#fff;
-  padding:.4em .7em;border-radius:8px;background:rgba(10,10,11,.72);border:1px solid rgba(255,255,255,.2)}
-.mate__role{margin-left:auto;display:inline-flex;align-items:center;gap:.5em;
-  font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;
-  padding:.45em .8em;border-radius:999px;background:var(--meta);box-shadow:0 6px 20px -6px rgba(24,119,242,.8)}
-.mate__role::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
-.mate__body{display:flex;flex-direction:column;min-width:0;gap:.85rem;padding:0 clamp(1.2rem,2vw,1.6rem) clamp(1.3rem,2.2vw,1.7rem);flex:1}
-/* Nom XL qui chevauche la photo */
-.mate__name{margin:-1.25em 0 .35rem;padding-left:.12em;font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.03em;color:#fff;
-  text-shadow:0 4px 24px rgba(10,10,11,.55);position:relative;z-index:3;max-width:100%;overflow-wrap:anywhere}
-.mate__title{overflow-wrap:anywhere;font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#5AA9FF;text-shadow:0 0 14px rgba(24,119,242,.55)}
-.mate__desc{font-size:clamp(1rem,.3vw + .95rem,1.08rem);line-height:1.6;color:rgba(255,255,255,.84)}
-.mate__tags{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto;padding-top:.4rem}
-.mate__tags li{max-width:100%;overflow-wrap:anywhere;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;color:rgba(255,255,255,.86);
-  padding:.42em .75em;border-radius:8px;background:rgba(24,119,242,.1);border:1px solid rgba(24,119,242,.35);box-shadow:0 0 14px -6px rgba(24,119,242,.6)}
-.mate__tags li::before{content:"#";color:#5AA9FF;margin-right:.15em}
-
-/* ============================================================
    CTA FINAL
    ============================================================ */
 .booking{padding:clamp(4rem,8vw,7rem) 0;overflow:hidden}
@@ -1179,16 +1124,6 @@ body.vmodal-open{overflow:hidden}
   .flow__visual{margin-left:calc(-1 * clamp(3.6rem,6vw,5.2rem))}
   .process__head{margin-bottom:clamp(1.6rem,4vw,2.4rem)}
   .cards{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
-  .team__grid{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}
-  .team__grid > li{min-width:0}
-}
-@media (max-width:768px){
-  /* Cartes compactes : photo 4/3 cadrée sur les visages, badge rôle dans le flux sous le nom */
-  .mate__photo{aspect-ratio:auto;height:0;max-height:none;padding-top:calc(75% - 15px)}
-  .mate__photo::before{content:none}
-  .mate__photo img{object-position:50% 22%}
-  .mate__name{font-size:clamp(2.2rem,10vw,2.8rem);margin-bottom:0}
-  .mate__body{gap:.7rem}
 }
 @media (max-width:600px){
   .flow{padding-left:3.3rem;gap:4rem}
@@ -1254,7 +1189,6 @@ section[aria-label="Avis clients"]{background:
   radial-gradient(ellipse 50% 35% at 50% 18%,rgba(255,178,0,.07),transparent 70%),
   linear-gradient(180deg,rgba(14,14,18,0),rgba(14,14,18,.85) 50%,rgba(14,14,18,0))}
 .hero{background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(24,119,242,.14),transparent 70%),radial-gradient(ellipse 40% 40% at 100% 100%,rgba(24,119,242,.06),transparent 70%)}
-.team{background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(24,119,242,.10),transparent 70%),radial-gradient(ellipse 45% 40% at 100% 100%,rgba(24,119,242,.06),transparent 70%),linear-gradient(180deg,rgba(14,14,18,0),rgba(14,14,18,.85) 50%,rgba(14,14,18,0))}
 .footer{background:linear-gradient(180deg,var(--bg-2),#0A0A0B);position:relative;z-index:1}
 /* Rock Fish : lumière rouge ambiante confinée à son bloc */
 .case--rock{background:radial-gradient(ellipse 50% 60% at 85% 50%,rgba(211,47,47,.10),transparent 70%)}
@@ -1486,13 +1420,6 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
   .dev-card__num{display:none}
   .dev-card__title{font-size:clamp(.6rem,3.15vw,1rem);margin-top:0;white-space:nowrap;letter-spacing:-.02em}
   .dev-card__txt{display:none}
-  /* Équipe : nom + rôle + #tags seulement ; rôle collé au numéro, badges même hauteur */
-  .mate__role{margin-left:0}
-  .mate__num,.mate__role{height:28px;padding:0 .7em;font-size:.66rem;line-height:1;border-radius:8px;display:inline-flex;align-items:center}
-  .mate__body{gap:.9rem;padding-bottom:1.2rem}
-  .mate__tags{padding-top:0}
-  .mate__tags li{border-radius:6px}
-  .mate__title,.mate__desc{display:none}
   /* Rock Fish : stats leads / durée masquées sur mobile */
   .case--rock .case__aside{display:none}
 }
@@ -1650,25 +1577,31 @@ body.realisation-open .nav{opacity:0;pointer-events:none}
 .tprev__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:auto}
 .tprev__cards i{aspect-ratio:4/3;border-radius:6px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.08)}
 
-/* Carte fantôme « Plus de sites web à venir » : même gabarit, contour pointillé, non cliquable comme une démo */
-.tcard--ghost{background:rgba(255,255,255,.018);border:1px dashed rgba(255,255,255,.2);box-shadow:none}
-@media (hover:hover){.tcard--ghost:hover{transform:none;border-color:rgba(255,255,255,.32);box-shadow:none}}
-.tghost__frame{display:grid;place-items:center;aspect-ratio:16/10;margin:10px 10px 0;border-radius:12px;border:1px dashed rgba(255,255,255,.14);
-  background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(24,119,242,.12),transparent 70%)}
-.tghost__icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;color:var(--muted);border:1px dashed rgba(255,255,255,.28);background:rgba(10,10,11,.5)}
-.tghost__icon svg{width:22px;height:22px}
-.tcard--ghost .tcard__name{color:var(--muted)}
-.tgrid--solo .tcard--ghost .tcard__name{font-size:clamp(1.3rem,1.6vw,1.55rem)}
-.tcard--ghost .tcard__cta{white-space:nowrap}
+/* Carte « Plus de sites web à venir » : une seule carte placeholder, même hauteur que ses voisines, contenu centré */
+.tcard--ghost{position:relative;justify-content:center;
+  background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(24,119,242,.14),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  border:1.5px dashed rgba(142,197,255,.3);box-shadow:none}
+@media (hover:hover){.tcard--ghost:hover{transform:none;border-color:rgba(142,197,255,.55);box-shadow:0 0 40px -14px rgba(24,119,242,.6)}}
+.tghost{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;
+  padding:clamp(2rem,4vw,2.75rem) clamp(1.4rem,3vw,2rem)}
+.tghost__icon{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;color:#8EC5FF;
+  border:1px solid rgba(24,119,242,.5);background:rgba(24,119,242,.1);box-shadow:0 0 30px -8px rgba(24,119,242,.8)}
+.tghost__icon svg{width:24px;height:24px}
+.tghost__text{display:grid;gap:.6rem;justify-items:center}
+.tcard--ghost .tcard__name{color:#fff;font-size:clamp(1.35rem,1.7vw,1.6rem);text-wrap:balance}
+.tghost__sub{max-width:30ch;font-size:.95rem;line-height:1.55;color:var(--faint);text-wrap:pretty}
+.tcard--ghost .tcard__actions{margin-top:.4rem;justify-content:center}
+.tcard--ghost .tcard__actions{width:100%}
+.tcard--ghost .tcard__cta{max-width:100%;justify-content:center;text-align:center;line-height:1.35}
+/* Vedette en une colonne (tablette) : la carte placeholder passe en bandeau horizontal */
+@media (min-width:601px) and (max-width:1099px){
+  .tgrid--solo .tghost{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left;gap:1rem 1.4rem;padding:1.5rem 1.75rem}
+  .tgrid--solo .tghost__text{flex:1;min-width:220px;justify-items:start}
+  .tgrid--solo .tcard--ghost .tcard__actions{margin-top:0}
+}
 @media (min-width:1100px){
-  .tgrid--solo .tcard--ghost .tcard__body{padding:1.4rem 1.4rem 1.5rem}
   .tgrid--solo .tcard__frame .bframe__screen{flex:1 1 auto}
   .tgrid--solo .tcard:not(.tcard--ghost) .tcard__name{font-size:clamp(1.9rem,2.4vw,2.25rem)}
-}
-.tghost__sub{font-size:.95rem;line-height:1.55;color:var(--faint);text-wrap:pretty}
-@media (min-width:601px) and (max-width:1099px){
-  .tgrid--solo .tcard--ghost{flex-direction:row;align-items:center}
-  .tgrid--solo .tghost__frame{flex:none;width:clamp(150px,20vw,210px);aspect-ratio:1;margin:12px 0 12px 12px}
 }
 .gweb__foot{margin-top:clamp(3.5rem,7vw,5rem);padding-top:1.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 1.5rem;
   font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
@@ -2381,71 +2314,6 @@ textarea.lf-input{min-height:7.5em;resize:vertical}
   </div>
 </section>
 
-<!-- ====================== ÉQUIPE ====================== -->
-<section class="section team" aria-label="L'équipe">
-  <svg class="team__waves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-40,200 C280,120 520,300 760,220 S1200,120 1480,220"/>
-    <path d="M-40,360 C280,280 520,460 760,380 S1200,280 1480,380"/>
-    <path d="M-40,520 C280,440 520,620 760,540 S1200,440 1480,540"/>
-    <path d="M-40,680 C280,600 520,780 760,700 S1200,600 1480,700"/>
-  </svg>
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title">Notre équipe</h2>
-      <p class="team__sub">Trois gars, une obsession : que ton contenu rapporte.</p>
-    </div>
-
-    <ul class="team__grid">
-      <li>
-        <article class="mate">
-          <div class="mate__photo">
-            <img src="assets/img/team/nate.jpg" width="1000" height="1000" alt="Portrait de Nate" loading="lazy" decoding="async">
-            <div class="mate__badges"><span class="mate__num" aria-hidden="true">01</span><span class="mate__role">Fondateur</span></div>
-          </div>
-          <div class="mate__body">
-            <h3 class="mate__name">Nate</h3>
-            <p class="mate__title">Stratégie · gestion · campagnes pub</p>
-            <p class="mate__desc">Le cerveau des campagnes. Il bâtit la stratégie pis pilote les pubs Meta qui transforment tes vues en clients.</p>
-            <ul class="mate__tags" aria-label="Expertises"><li>stratégie</li><li>meta-ads</li><li>gestion</li></ul>
-          </div>
-        </article>
-      </li>
-      <li>
-        <article class="mate">
-          <div class="mate__photo">
-            <img src="assets/img/team/georges.jpg" width="1000" height="1000" alt="Portrait de George" loading="lazy" decoding="async">
-            <div class="mate__badges"><span class="mate__num" aria-hidden="true">02</span><span class="mate__role">Opérations</span></div>
-          </div>
-          <div class="mate__body">
-            <h3 class="mate__name">George</h3>
-            <p class="mate__title">Communications · RH · comptabilité</p>
-            <p class="mate__desc">Il garde la machine huilée : communications, RH, compta pis automatisations qui font gagner des heures.</p>
-            <ul class="mate__tags" aria-label="Expertises"><li>communications</li><li>automatisation</li><li>rh-compta</li></ul>
-          </div>
-        </article>
-      </li>
-      <li>
-        <article class="mate">
-          <div class="mate__photo">
-            <img src="assets/img/team/jeremie.jpg" width="1000" height="1000" alt="Portrait de Jérémie" loading="lazy" decoding="async">
-            <div class="mate__badges"><span class="mate__num" aria-hidden="true">03</span><span class="mate__role">Montage</span></div>
-          </div>
-          <div class="mate__body">
-            <h3 class="mate__name">Jérémie</h3>
-            <p class="mate__title">Monteur vidéo</p>
-            <p class="mate__desc">Le monteur derrière les Reels qui accrochent. Rythme, cuts pis sous-titres qui gardent le monde jusqu'à la fin.</p>
-            <ul class="mate__tags" aria-label="Expertises"><li>montage</li><li>reels</li><li>sous-titres</li></ul>
-          </div>
-        </article>
-      </li>
-    </ul>
-
-    <div class="team__cta">
-      <a class="btn btn--solid" href="#rdv" data-form="general" data-source="section-equipe">Contactez l'équipe</a>
-    </div>
-  </div>
-</section>
-
 <!-- ====================== CTA FINAL ====================== -->
 <section class="booking" id="rdv" aria-label="Prendre un appel">
   <img class="ghost" src="assets/img/logo-gnj.svg" width="500" height="500" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -2835,7 +2703,7 @@ textarea.lf-input{min-height:7.5em;resize:vertical}
 
   /* --- Couche 3 : transitions d'entrée de section (divider scaleX + fade/scale + eyebrow) --- */
   if (!reduce && "IntersectionObserver" in window){
-    var secs = document.querySelectorAll(".section:not(.team), .booking");
+    var secs = document.querySelectorAll(".section, .booking");
     secs.forEach(function(s){ s.classList.add("sec-anim"); });
     var sio = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
@@ -3290,11 +3158,11 @@ const REALISATIONS = [
     }).join("") +
       /* Carte fantôme : toujours en dernier, aucun nom de modèle, aucune URL, aucun badge */
       '<li><article class="tcard tcard--ghost" aria-labelledby="tghost-title">' +
-        '<div class="tghost__frame" aria-hidden="true"><span class="tghost__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div>' +
-        '<div class="tcard__body">' +
-          '<h2 class="tcard__name" id="tghost-title">Plus de sites web à venir</h2>' +
-          '<p class="tghost__sub">De nouvelles industries s\'ajoutent bientôt. La vôtre est pas là? On la cooke sur mesure.</p>' +
-          '<div class="tcard__actions"><a class="btn btn--outline tcard__cta" href="#rdv" data-form="site-web" data-source="gnj-web">Parlez-nous de votre projet →</a></div>' +
+        '<div class="tghost">' +
+          '<span class="tghost__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>' +
+          '<div class="tghost__text"><h2 class="tcard__name" id="tghost-title">Plus de sites web à venir</h2>' +
+          '<p class="tghost__sub">De nouvelles industries s\'ajoutent bientôt. La vôtre est pas là? On la cooke sur mesure.</p></div>' +
+          '<div class="tcard__actions"><a class="btn btn--outline tcard__cta" href="#rdv" data-form="site-web" data-source="gnj-web">Parlez-nous de votre projet&nbsp;→</a></div>' +
         '</div></article></li>';
   }
   document.querySelectorAll(".gweb__year").forEach(function(el){ el.textContent = new Date().getFullYear(); });
