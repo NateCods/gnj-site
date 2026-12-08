@@ -20,7 +20,7 @@ Copie un objet existant et colle-le à la fin du tableau :
 
 ```js
 { slug:"cellulaires", nom:"Rachat & réparation de cellulaires", niche:"Cellulaires · Réparation", color:"#7CC4E8",
-  url:"https://cellflip-demo.odd-sunset-5aa0.workers.dev",
+  url:"https://showcase-demo.odd-sunset-5aa0.workers.dev",
   image:{ desktop:"assets/img/templates/cellulaires-desktop.webp", w:1200, h:2250,
           mobile:"assets/img/templates/cellulaires-mobile.webp", mw:780, mh:2600 },
   features:["Soumission avec photos","Estimation instantanée","Vendre ou réparer"], visible:true },
