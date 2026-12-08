@@ -20,9 +20,9 @@ Copie un objet existant et colle-le à la fin du tableau :
 
 ```js
 { slug:"cellulaires", nom:"Rachat & réparation de cellulaires", niche:"Cellulaires · Réparation", color:"#7CC4E8",
-  url:"https://showcase-demo.odd-sunset-5aa0.workers.dev",
-  image:{ desktop:"assets/img/templates/cellulaires-desktop.webp", w:1200, h:2250,
-          mobile:"assets/img/templates/cellulaires-mobile.webp", mw:780, mh:2600 },
+  url:"https://showcase-demo.odd-sunset-5aa0.workers.dev", domaine:"votrecommerce.ca",
+  image:{ desktop:"assets/img/templates/cellulaires-desktop.webp?v=2", w:1200, h:2250,
+          mobile:"assets/img/templates/cellulaires-mobile.webp?v=2", mw:780, mh:2600 },
   features:["Soumission avec photos","Estimation instantanée","Vendre ou réparer"], visible:true },
 ```
 
@@ -33,6 +33,7 @@ Copie un objet existant et colle-le à la fin du tableau :
 | `niche` | badge (affiché en majuscules automatiquement) |
 | `color` | couleur du point du badge (hex) |
 | `url` | démo live (ouverte dans un nouvel onglet) |
+| `domaine` | optionnel — texte de la barre d'URL du mockup (sinon `url` sans `https://`) |
 | `image` | captures WebP (voir plus bas). `null` = mockup abstrait en attendant |
 | `features` | 3 puces (affichées en majuscules) |
 | `visible` | `false` = prêt mais caché |
@@ -47,6 +48,7 @@ Dans `assets/img/templates/`, deux fichiers par template :
 - `{slug}-mobile.webp` — **780 × 2600** (fenêtre 390 px @2x, haut de page sur 1300 px)
 
 Le cadre navigateur (barre + URL) est fait en CSS : la capture est la page seule, sans mockup.
+Captures remplacées? Incrémente `?v=N` sur les deux chemins, sinon les navigateurs gardent l'ancienne en cache (4 h).
 Pour les générer (Playwright + `cwebp`) :
 
 ```js

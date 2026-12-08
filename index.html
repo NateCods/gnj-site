@@ -3120,9 +3120,9 @@ const REALISATIONS = [
               mobile:"assets/img/templates/construction-mobile.webp", mw:780, mh:2600 },
       features:["Soumission en ligne","Avant / Après","Zones desservies"], visible:true },
     { slug:"cellulaires", nom:"Rachat & réparation de cellulaires", niche:"Cellulaires · Réparation", color:"#7CC4E8",
-      url:"https://showcase-demo.odd-sunset-5aa0.workers.dev",
-      image:{ desktop:"assets/img/templates/cellulaires-desktop.webp", w:1200, h:2250,
-              mobile:"assets/img/templates/cellulaires-mobile.webp", mw:780, mh:2600 },
+      url:"https://showcase-demo.odd-sunset-5aa0.workers.dev", domaine:"votrecommerce.ca",
+      image:{ desktop:"assets/img/templates/cellulaires-desktop.webp?v=2", w:1200, h:2250,
+              mobile:"assets/img/templates/cellulaires-mobile.webp?v=2", mw:780, mh:2600 },
       features:["Soumission avec photos","Estimation instantanée","Vendre ou réparer"], visible:true },
     { slug:"lavage-auto", nom:"Lavage d'auto", niche:"Esthétique auto", color:"#22D3EE",
       url:"https://templates.gnjmedia.ca/detailing-auto/",
@@ -3150,7 +3150,7 @@ const REALISATIONS = [
       var demo = esc(t.url);
       return '<li><article class="tcard" style="--tc:' + esc(t.color) + '">' +
         '<a class="tcard__frame" href="' + demo + '" target="_blank" rel="noopener" aria-label="Voir la démo live du modèle ' + esc(t.nom) + ' (nouvel onglet)">' +
-          '<span class="bframe__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="bframe__url">' + esc(bare(t.url)) + '</span><span class="bframe__sp"></span></span>' +
+          '<span class="bframe__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="bframe__url">' + esc(t.domaine || bare(t.url)) + '</span><span class="bframe__sp"></span></span>' +
           '<span class="bframe__screen">' + preview + '<span class="tcard__badge">Disponible</span></span>' +
         '</a>' +
         '<div class="tcard__body">' +
