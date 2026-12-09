@@ -1,12 +1,31 @@
 # GNJ Média — Site corpo (gnjmedia.ca)
 
 ## Stack
-- Vanilla HTML/CSS/JS, un seul index.html, tout inline. ZÉRO framework, zéro build.
-- Déployé sur Cloudflare Pages (racine = output, pas de build command).
-- Mobile-first, accessible, léger.
+- Vanilla HTML/CSS/JS. ZÉRO framework, zéro build.
+- **Règle : une page = un fichier .html autonome à la racine, tout inline (CSS + JS dans le fichier).**
+  Seule exception : `assets/js/templates.js` (liste des modèles GNJ Web), partagé entre l'accueil (vue `#web`) et `/templates`.
+- Déployé sur Cloudflare Pages (racine = output, pas de build command). URLs propres : `/sites-web-quebec` sert `sites-web-quebec.html`.
+- Mobile-first, accessible, léger. Lighthouse visé : SEO 100, accessibilité 100, perf mobile ≥ 90.
+
+## Pages (5)
+| URL | Fichier | Rôle |
+|---|---|---|
+| `/` | `index.html` | Accueil, page principale. Contient le formulaire de demande (modal) et la vue `#web`. |
+| `/sites-web-quebec` | `sites-web-quebec.html` | Page SEO « création de site web Québec ». |
+| `/publicite-meta-quebec` | `publicite-meta-quebec.html` | Page SEO « publicité Facebook & Instagram / gestion Meta ». |
+| `/video-contenu-quebec` | `video-contenu-quebec.html` | Page SEO « production vidéo / Reels ». |
+| `/templates` | `templates.html` | Vitrine des modèles (cartes rendues par `templates.js`). |
+
+- Les pages SEO partagent le même gabarit (tokens, nav, footer copiés de l'accueil). Un changement de nav/footer = le faire dans les 5 fichiers.
+- Formulaire : il vit seulement sur l'accueil. Les CTA des autres pages pointent vers `/?form=<site-web|pubs-meta|visibilite|template|general>&source=<lp-…>#rdv` → l'accueil l'ouvre au chargement (sans l'intro).
+- Nouvelle page : fichier `.html` à la racine + `<link rel="canonical">` + JSON-LD + entrée dans `sitemap.xml` + liens nav/footer des autres pages.
+- Audit SEO : `qa/seo-audit.md`.
 
 ## Médias
-- Vidéos hero : assets/video/rockfish.mp4, shineup.mp4, jardin.mp4 (web-optimisés, muets, autoplay loop).
+- Vidéos hero : `assets/video/{rockfish,shineup,jardin}.{webm,mp4}` + `-poster.jpg` (360×640, muets, sans audio, ~6 Mo au total par format).
+  Sources en `data-src`, branchées après l'événement `load` (poster affiché d'abord) — garder ce chargement différé.
+  Ré-encoder : ffmpeg 2 passes, 360×640, H.264 ~440 kb/s (`-movflags +faststart`) + VP9 ~380 kb/s.
+- Images : WebP pour les captures/photos ; logos clients ≤ 270 px.
 - Masters .MOV : HORS du repo (trop lourds pour git + Cloudflare).
 
 ## Identité de marque
