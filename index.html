@@ -1804,6 +1804,7 @@ textarea.lf-input{min-height:7.5em;resize:vertical}
 (function(){
   var seen = false;
   try { seen = sessionStorage.getItem("gnj-intro") === "1"; } catch(e){}
+  if (/[?&]form=/.test(location.search)) seen = true;   // arrivée depuis une page service (/?form=…) : formulaire direct, pas d'intro
   if (!seen) document.documentElement.classList.add("intro-lock", matchMedia("(prefers-reduced-motion: reduce)").matches ? "intro-reduce" : "intro-play");
 })();
 </script>
@@ -3707,6 +3708,13 @@ const REALISATIONS = [
     e.preventDefault();
     window.openLeadForm(t.getAttribute("data-form"), t.getAttribute("data-source"), t.getAttribute("data-template"), t.getAttribute("data-template-nom"));
   });
+
+  /* --- Lien profond depuis les pages services / templates : /?form=site-web&source=lp-…#rdv ouvre le formulaire --- */
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("form")){
+    window.openLeadForm(qs.get("form"), qs.get("source"), qs.get("template"), qs.get("template_nom"));
+    history.replaceState(null, "", location.pathname + location.hash);   // URL propre : un refresh ne rouvre pas le formulaire
+  }
 })();
 </script>
 </body>
