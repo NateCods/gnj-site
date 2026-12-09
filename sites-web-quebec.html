@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Création de site web à Québec | GNJ Média</title>
+<meta name="description" content="Création de site web à Québec pour PME : sur mesure, rapide, mobile-first, SEO local intégré et pensé pour convertir. Parlez-nous de votre projet.">
+<link rel="canonical" href="https://gnjmedia.ca/sites-web-quebec">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="GNJ Média">
+<meta property="og:title" content="Création de site web à Québec | GNJ Média">
+<meta property="og:description" content="Création de site web à Québec pour PME : sur mesure, rapide, mobile-first, SEO local intégré et pensé pour convertir. Parlez-nous de votre projet.">
+<meta property="og:url" content="https://gnjmedia.ca/sites-web-quebec">
+<meta property="og:image" content="https://gnjmedia.ca/assets/img/og-image.jpg">
+<meta property="og:image:alt" content="GNJ Média — studio vidéo, publicité Meta et sites web à Québec">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Création de site web à Québec | GNJ Média">
+<meta name="twitter:description" content="Création de site web à Québec pour PME : sur mesure, rapide, mobile-first, SEO local intégré et pensé pour convertir. Parlez-nous de votre projet.">
+<meta name="twitter:image" content="https://gnjmedia.ca/assets/img/og-image.jpg">
+
+<!-- Polices -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/img/logo-gnj.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+
+<!-- Données structurées : Service + fil d'Ariane (l'Organization complète vit sur l'accueil, référencée par @id) -->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Création de site web à Québec",
+    "serviceType": "Création de site web",
+    "description": "Conception et refonte de sites web sur mesure pour PME de la région de Québec : mobile-first, rapides, SEO local intégré et pensés pour convertir les visiteurs en leads.",
+    "url": "https://gnjmedia.ca/sites-web-quebec",
+    "provider": {
+      "@id": "https://gnjmedia.ca/#organization"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Québec"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Capitale-Nationale"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Québec"
+      }
+    ],
+    "audience": {
+      "@type": "BusinessAudience",
+      "name": "PME du Québec"
+    },
+    "availableLanguage": "fr-CA",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Sites web",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Site web sur mesure",
+            "description": "Création ou refonte de site web sur mesure pensé pour la conversion et le SEO local."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Template de site web",
+            "description": "Site web clé en main personnalisé à votre entreprise, en ligne en 48 h.",
+            "url": "https://gnjmedia.ca/templates"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://gnjmedia.ca/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Création de site web",
+        "item": "https://gnjmedia.ca/sites-web-quebec"
+      }
+    ]
+  }
+]
+</script>
+
+<style>
+/* ============================================================
+   PAGES SERVICES — mêmes tokens et primitives que index.html (design system inchangé)
+   ============================================================ */
+:root{
+  --bg:#0A0A0B;
+  --text:#FFFFFF;
+  --muted:rgba(255,255,255,.8);
+  --faint:rgba(255,255,255,.66);
+  --line:rgba(255,255,255,.10);
+  --ink:#0A0A0B;
+  --meta:#1877F2;
+  --gold:#FFB200;
+  --grid:84px;
+  --maxw:1280px;
+  --pad:clamp(20px,5vw,72px);
+  --display:"Clash Display",-apple-system,system-ui,sans-serif;
+  --sans:"Inter",-apple-system,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --elev:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px -2px rgba(0,0,0,.6),0 18px 40px -18px rgba(0,0,0,.85),0 40px 80px -40px rgba(0,0,0,.9);
+  --elev-blue:var(--elev),0 0 44px -20px rgba(24,119,242,.45);
+  --elev-blue-hi:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(24,119,242,.28),0 22px 50px -20px rgba(0,0,0,.9),0 0 46px -8px rgba(24,119,242,.6);
+}
+
+/* Reset */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip;scroll-padding-top:110px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;overflow-x:clip}
+img,svg,video{display:block;max-width:100%}
+img,video{height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--meta);color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:where(a,button,summary,[tabindex]):focus-visible{outline:2px solid #fff;outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-100px;z-index:100;padding:.7em 1.1em;border-radius:999px;background:#fff;color:var(--ink);font-family:var(--mono);font-size:.8rem}
+.skip:focus{top:1rem}
+
+/* Grille blueprint — couche fixe derrière tout */
+body::before{content:"";position:fixed;inset:-16px;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:var(--grid) var(--grid);
+  mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 35%,transparent 100%)}
+
+/* Primitives (identiques à l'accueil) */
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);position:relative;z-index:1}
+section{position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
+.eyebrow--meta{color:var(--meta)}
+.btn{display:inline-flex;align-items:center;gap:.55em;font-family:var(--mono);font-size:.94rem;letter-spacing:.12em;text-transform:uppercase;padding:1.02em 1.92em;border-radius:999px;
+  transition:transform .25s var(--ease),background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.btn--outline{border:1px solid rgba(255,255,255,.28);color:#fff}
+.btn--outline:hover{border-color:#fff;transform:translateY(-2px)}
+.btn--solid{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 0 26px rgba(255,255,255,.35)}
+.btn--solid:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(255,255,255,.55),0 0 26px rgba(255,255,255,.35)}
+.btn--gold{border-color:rgba(255,178,0,.55)}
+.btn--gold:hover{border-color:rgba(255,178,0,.9);background:rgba(255,178,0,.06)}
+.btn--xl{font-size:1.18rem;padding:1.32em 2.5em;box-shadow:0 0 30px rgba(255,255,255,.4)}
+.logo{height:32px;width:auto;flex:none}
+.ghost{position:absolute;pointer-events:none;z-index:0;opacity:.05}
+.link-mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:inline-flex;gap:.5em;transition:color .25s,gap .25s}
+.link-mono:hover{color:#fff;gap:.85em}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,11,.72);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--line)}
+.nav__in{max-width:var(--maxw);margin-inline:auto;padding:18px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:600;letter-spacing:.02em;font-size:1.05rem}
+.nav__links{display:flex;gap:clamp(1rem,2vw,1.8rem);margin-left:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.nav__links a{color:rgba(255,255,255,.62);transition:color .25s var(--ease);white-space:nowrap}
+.nav__links a:hover,.nav__links a[aria-current="page"]{color:#fff}
+.nav__links a[aria-current="page"]{text-shadow:0 0 18px rgba(24,119,242,.9)}
+.nav__in > .btn{flex:none}
+@media (max-width:1060px){.nav__links{display:none}}
+
+/* Hero de page */
+.lp-hero{padding:clamp(120px,16vh,170px) 0 clamp(3.5rem,7vw,6rem);overflow:hidden}
+.lp-hero::before{content:"";position:absolute;left:50%;top:-10%;width:min(1100px,140vw);height:70vh;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(24,119,242,.2),transparent 65%)}
+.lp-hero .ghost{width:min(760px,100vw);right:-14%;top:6%;opacity:.04}
+.lp-crumbs{display:flex;flex-wrap:wrap;gap:.5em;list-style:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:clamp(1.5rem,3vw,2.2rem)}
+.lp-crumbs li + li::before{content:"/";margin-right:.5em;color:rgba(255,255,255,.3)}
+.lp-crumbs a:hover{color:#fff}
+.lp-hero .eyebrow{display:block;margin-bottom:1.1rem}
+.lp-title{max-width:16ch;font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,6.6vw,5.6rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.lp-title em{font-style:normal;color:var(--meta);text-shadow:0 0 40px rgba(24,119,242,.45)}
+.lp-lead{max-width:58ch;margin-top:clamp(1.2rem,2.4vw,1.6rem);font-size:clamp(1.05rem,.5vw + .9rem,1.25rem);line-height:1.6;color:var(--muted);text-wrap:pretty}
+.lp-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:clamp(1.8rem,3.5vw,2.4rem)}
+.lp-proof{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin-top:clamp(1.8rem,3.5vw,2.6rem)}
+.lp-proof li{display:inline-flex;align-items:center;gap:.55em;padding:.55em 1em;border-radius:999px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.lp-proof b{color:#fff;font-weight:600}
+.lp-proof li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--meta);box-shadow:0 0 8px var(--meta)}
+.lp-proof .is-gold::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+/* Sections de contenu */
+.lp-sec{padding:clamp(3.5rem,7vw,6rem) 0;border-top:1px solid var(--line)}
+.lp-head{max-width:62ch;margin-bottom:clamp(2rem,4vw,3rem)}
+.lp-head .eyebrow{display:block;margin-bottom:1rem}
+.lp-h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.lp-h3{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,1.6vw,1.5rem);line-height:1.15;letter-spacing:-.015em}
+.lp-prose{max-width:68ch;display:grid;gap:1.1rem;color:var(--muted);font-size:clamp(1rem,.3vw + .95rem,1.1rem)}
+.lp-prose strong{color:#fff;font-weight:600}
+.lp-prose a{color:#fff;text-decoration:underline;text-decoration-color:rgba(24,119,242,.8);text-underline-offset:.2em;transition:text-decoration-color .25s}
+.lp-prose a:hover{text-decoration-color:#fff}
+.lp-list{list-style:none;display:grid;gap:.7rem}
+.lp-list li{position:relative;padding-left:1.4rem}
+.lp-list li::before{content:"";position:absolute;left:.2rem;top:.68em;width:6px;height:6px;background:var(--meta);transform:rotate(45deg)}
+/* Rythme vertical entre blocs successifs d'une section (texte → chiffres → cartes…) */
+.lp-head ~ * + *{margin-top:clamp(2rem,4vw,3rem)}
+.lp-split .lp-h3{margin-bottom:.9rem}
+.lp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+@media (max-width:900px){.lp-split{grid-template-columns:1fr}}
+
+/* Cartes (même gabarit que les cartes Développement de l'accueil) */
+.lp-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(1rem,2.2vw,1.5rem)}
+.lp-card{display:flex;flex-direction:column;gap:.75rem;padding:clamp(1.4rem,2.5vw,1.9rem);border-radius:18px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);box-shadow:var(--elev-blue);transition:border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+@media (hover:hover){.lp-card:hover{border-color:rgba(24,119,242,.7);box-shadow:var(--elev-blue-hi);transform:translateY(-4px)}}
+.lp-card p{color:var(--muted);font-size:.98rem}
+.lp-card__num{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:#8EC5FF}
+
+/* Chiffres (même esprit que la statbar) */
+.lp-stats{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(1rem,2vw,1.4rem)}
+.lp-stat{padding:clamp(1.3rem,2.4vw,1.8rem);border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14)}
+.lp-stat__num{display:block;font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1;letter-spacing:-.03em;
+  background:linear-gradient(180deg,#fff 30%,#8EC5FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.lp-stat__lbl{display:block;margin-top:.6rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lp-stat__src{display:block;margin-top:.35rem;font-size:.85rem;color:var(--faint)}
+
+/* Étapes */
+.lp-steps{list-style:none;display:grid;gap:clamp(1rem,2vw,1.3rem);counter-reset:s}
+.lp-steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;padding:clamp(1.2rem,2.2vw,1.6rem);border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.lp-steps li::before{content:"0" counter(s);grid-row:span 2;display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;
+  font-family:var(--mono);font-size:.85rem;color:#fff;border:1px solid rgba(24,119,242,.6);background:rgba(24,119,242,.12);box-shadow:0 0 22px -6px rgba(24,119,242,.8)}
+.lp-steps p{color:var(--muted);font-size:.98rem}
+
+/* FAQ */
+.lp-faq{display:grid;gap:.75rem;max-width:860px}
+.lp-faq details{border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);transition:border-color .25s var(--ease)}
+.lp-faq details[open]{border-color:rgba(24,119,242,.5)}
+.lp-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.3rem;font-weight:600;font-size:1.04rem}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::after{content:"+";flex:none;font-family:var(--mono);font-size:1.2rem;color:var(--meta);transition:transform .25s var(--ease)}
+.lp-faq details[open] summary::after{transform:rotate(45deg)}
+.lp-faq details > div{padding:0 1.3rem 1.2rem;color:var(--muted)}
+
+/* Avis Google (même cartes or que l'accueil) */
+.lp-rating{display:inline-flex;align-items:center;gap:.8rem;margin-bottom:clamp(1.6rem,3vw,2.2rem);font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lp-rating__stars{font-size:1.4rem;letter-spacing:.15em;color:var(--gold);filter:drop-shadow(0 2px 10px rgba(255,190,20,.5))}
+.lp-rating:hover{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.5vw,1.8rem)}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,178,0,.38);box-shadow:0 0 0 1px rgba(255,178,0,.05),0 12px 34px -22px rgba(255,178,0,.5);border-radius:18px;padding:1.8rem;display:flex;flex-direction:column;gap:1rem}
+.card__stars{color:var(--gold);font-size:.95rem;letter-spacing:.12em}
+.card__txt{font-size:clamp(1rem,.3vw + .95rem,1.08rem);line-height:1.6;color:rgba(255,255,255,.88)}
+.card__who{display:flex;align-items:center;gap:.65rem;margin-top:auto}
+.card__name{font-weight:600;font-size:.95rem}
+.gbadge{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--mono);font-weight:500;font-size:.8rem;background:#fff;color:#1877F2}
+@media (max-width:900px){.cards{grid-template-columns:1fr;max-width:560px}}
+
+/* Liens croisés vers les autres services */
+.lp-related{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(1rem,2vw,1.4rem)}
+.lp-related a{display:flex;flex-direction:column;gap:.5rem;height:100%;padding:1.4rem 1.5rem;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);transition:border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.lp-related a:hover{border-color:rgba(24,119,242,.7);transform:translateY(-3px);box-shadow:var(--elev-blue-hi)}
+.lp-related strong{font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.015em}
+.lp-related span{color:var(--muted);font-size:.95rem}
+.lp-related em{margin-top:auto;font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8EC5FF}
+
+/* CTA final (même bloc que l'accueil) */
+.booking{padding:clamp(4rem,8vw,7rem) 0;overflow:hidden;border-top:1px solid var(--line)}
+.booking .ghost{width:min(90vw,900px);height:auto;top:50%;right:-12%;transform:translateY(-50%)}
+.cta-final{max-width:960px;margin-inline:auto;text-align:center;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(1.4rem,3vw,2.2rem)}
+.cta-final__title{font-family:var(--display);font-weight:700;font-size:clamp(3rem,7.5vw,6.5rem);line-height:.92;letter-spacing:-.03em;text-wrap:balance}
+.cta-final__sub{max-width:48ch;color:var(--muted);font-size:clamp(1rem,.4vw + .9rem,1.15rem)}
+
+/* Footer (même que l'accueil + liens services) */
+.footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,5rem) 0;position:relative;z-index:1}
+.footer__in{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
+.footer__links{display:flex;flex-wrap:wrap;gap:1.5rem 2rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em}
+.footer__links a{color:var(--muted);transition:color .25s}
+.footer__links a:hover{color:#fff}
+.footer__services{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem 2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.footer__services a{color:var(--muted);transition:color .25s}
+.footer__services a:hover,.footer__services a[aria-current="page"]{color:#fff}
+.footer__tag{width:100%;text-align:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.footer__copy{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);width:100%;margin-top:1rem;text-align:center}
+.footer__social{width:100%;display:flex;justify-content:center;gap:1.1rem;margin-top:.5rem}
+.footer__social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--line);color:var(--muted);transition:color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+.footer__social svg{width:20px;height:20px;fill:currentColor;display:block}
+.footer__social a:hover{transform:translateY(-3px)}
+.footer__social--fb:hover{color:#1877F2;border-color:rgba(24,119,242,.6);box-shadow:0 0 20px -4px rgba(24,119,242,.55)}
+.footer__social--ig:hover{color:#E1306C;border-color:rgba(225,48,108,.6);box-shadow:0 0 20px -4px rgba(225,48,108,.55)}
+
+/* Mobile */
+@media (max-width:600px){
+  body{font-size:16px}
+  html{scroll-padding-top:72px}
+  .nav__in{padding:12px var(--pad);gap:.6rem}
+  .nav .btn--outline{font-size:.66rem;padding:.66em .9em;letter-spacing:.05em}
+  .brand{font-size:.9rem;gap:.4rem}
+  .brand .logo{height:26px}
+  .btn{font-size:.86rem;padding:.96em 1.56em}
+  .btn--xl{font-size:1rem}
+  .lp-actions .btn{width:100%;justify-content:center}
+  .lp-hero{padding-top:110px}
+}
+@media (max-width:440px){.nav__cta-long{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<!-- ====================== NAV ====================== -->
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="/" aria-label="GNJ Média, retour à l'accueil">
+      <img class="logo" src="/assets/img/logo-gnj.svg" width="32" height="32" alt="">
+      <span>GNJ MÉDIA</span>
+    </a>
+    <nav class="nav__links" aria-label="Services">
+      <a href="/sites-web-quebec" aria-current="page">Sites web</a>
+      <a href="/publicite-meta-quebec">Publicité Meta</a>
+      <a href="/video-contenu-quebec">Vidéo &amp; Reels</a>
+      <a href="/templates">Templates</a>
+    </nav>
+    <a class="btn btn--outline" href="/?form=site-web&amp;source=lp-sites-web-nav#rdv">Parlez-nous<span class="nav__cta-long"> de votre projet</span></a>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="lp-hero">
+  <img class="ghost" src="/assets/img/logo-gnj.svg" width="500" height="500" alt="" aria-hidden="true">
+  <div class="wrap">
+    <nav aria-label="Fil d'Ariane"><ol class="lp-crumbs"><li><a href="/">Accueil</a></li><li aria-current="page">Création de site web</li></ol></nav>
+    <p class="eyebrow eyebrow--meta">// Agence web Québec</p>
+    <h1 class="lp-title">Création de site web à Québec <em>qui rapporte des clients</em></h1>
+    <p class="lp-lead">Un site sur mesure, rapide et mobile-first, bâti pour transformer vos visiteurs en appels, soumissions et leads. SEO local intégré.</p>
+    <div class="lp-actions">
+      <a class="btn btn--solid" href="/?form=site-web&amp;source=lp-sites-web-hero#rdv">Parlez-nous de votre projet →</a>
+      <a class="btn btn--outline" href="#realisations-title">Voir nos réalisations web</a>
+    </div>
+    <ul class="lp-proof">
+      <li><b>20x</b> ROI pour Store Mobile Québec</li>
+      <li><b>2x</b> chiffre d'affaires pour Rock Fish Tattoo</li>
+      <li class="is-gold"><b>5/5</b> Google</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lp-sec" aria-labelledby="pourquoi-title">
+  <div class="wrap">
+    <header class="lp-head">
+      <p class="eyebrow eyebrow--meta">// Le vrai problème</p>
+      <h2 class="lp-h2" id="pourquoi-title">Pourquoi votre site actuel vous coûte des clients</h2>
+    </header>
+    <div class="lp-split">
+      <div class="lp-prose">
+        <p>La plupart des sites de PME à Québec ont été faits pour «&nbsp;exister en ligne&nbsp;». Pas pour vendre.</p>
+        <p>Ton client potentiel est sur son cellulaire, à Charlesbourg ou à Lévis, et il compare trois entreprises en deux minutes. Celle qui charge vite, inspire confiance pis rend l'appel facile gagne le contrat.</p>
+      </div>
+      <ul class="lp-list">
+        <li>Le site est lent ou mal adapté au mobile.</li>
+        <li>Aucun appel à l'action clair.</li>
+        <li>Google ne vous trouve pas pour «&nbsp;votre service + votre ville&nbsp;».</li>
+        <li>Votre publicité envoie du trafic sur une page qui ne convertit pas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec" aria-labelledby="livre-title">
+  <div class="wrap">
+    <header class="lp-head">
+      <p class="eyebrow eyebrow--meta">// Ce qu'on livre</p>
+      <h2 class="lp-h2" id="livre-title">Un site web pour PME bâti pour convertir</h2>
+    </header>
+    <ul class="lp-grid">
+      <li class="lp-card"><span class="lp-card__num" aria-hidden="true">01</span><h3 class="lp-h3">Design sur mesure</h3><p>Une direction artistique à votre image, pas un thème acheté en ligne.</p></li>
+      <li class="lp-card"><span class="lp-card__num" aria-hidden="true">02</span><h3 class="lp-h3">Mobile-first et rapide</h3><p>Pensé d'abord pour le cellulaire, là où vos clients vous cherchent.</p></li>
+      <li class="lp-card"><span class="lp-card__num" aria-hidden="true">03</span><h3 class="lp-h3">Conversion au centre</h3><p>Boutons «&nbsp;Soumission&nbsp;» et «&nbsp;Appeler&nbsp;» visibles partout, formulaires courts.</p></li>
+      <li class="lp-card"><span class="lp-card__num" aria-hidden="true">04</span><h3 class="lp-h3">SEO local intégré</h3><p>Zones de service et contenu pensés pour Québec, la Rive-Sud et la Capitale-Nationale.</p></li>
+      <li class="lp-card"><span class="lp-card__num" aria-hidden="true">05</span><h3 class="lp-h3">Prêt pour la pub Meta</h3><p>Le site devient la destination de vos campagnes Facebook et Instagram, avec votre vidéo intégrée.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="lp-sec" aria-labelledby="realisations-title">
+  <div class="wrap">
+    <header class="lp-head">
+      <p class="eyebrow eyebrow--meta">// Preuves</p>
+      <h2 class="lp-h2" id="realisations-title">Nos réalisations web à Québec</h2>
+    </header>
+    <ul class="lp-grid">
+      <li class="lp-card"><span class="lp-card__num" aria-hidden="true">Stores sur mesure</span><h3 class="lp-h3">Store Mobile Québec</h3><p>Hero vidéo, comparateurs avant/après, carte de zone de service pour le SEO local. Avec la vidéo et la pub Meta qu'on gère&nbsp;: 20x ROI.</p><p><a href="https://storemobilequebec.ca" target="_blank" rel="noopener">Visiter storemobilequebec.ca</a></p></li>
+      <li class="lp-card"><span class="lp-card__num" aria-hidden="true">Nettoyage de ventilation</span><h3 class="lp-h3">Groupe NC Air</h3><p>Maison interactive, carte des zones desservies, barre fixe «&nbsp;Appeler / Soumission&nbsp;» sur mobile.</p><p><a href="https://ventilationnc.com" target="_blank" rel="noopener">Visiter ventilationnc.com</a></p></li>
+      <li class="lp-card"><span class="lp-card__num" aria-hidden="true">Salon de tatouage</span><h3 class="lp-h3">Rock Fish Tattoo</h3><p>Portfolio et «&nbsp;Book ton tattoo&nbsp;» partout. Avec notre contenu clé en main, leur chiffre d'affaires a doublé.</p><p><a href="https://rockfishtattoo.com" target="_blank" rel="noopener">Visiter rockfishtattoo.com</a></p></li>
+      <li class="lp-card"><span class="lp-card__num" aria-hidden="true">Ultramarathon hivernal</span><h3 class="lp-h3">L'Ultra Frette</h3><p>Direction artistique 100&nbsp;% sur mesure et compte à rebours live, au lac Beauport.</p><p><a href="https://ultrafrette.ca" target="_blank" rel="noopener">Visiter ultrafrette.ca</a></p></li>
+    </ul>
+    <ul class="lp-stats">
+      <li class="lp-stat"><span class="lp-stat__num">20x</span><span class="lp-stat__lbl">ROI</span><span class="lp-stat__src">Store Mobile Québec</span></li>
+      <li class="lp-stat"><span class="lp-stat__num">2x</span><span class="lp-stat__lbl">Chiffre d'affaires</span><span class="lp-stat__src">Rock Fish Tattoo</span></li>
+      <li class="lp-stat"><span class="lp-stat__num">3000+</span><span class="lp-stat__lbl">Leads générés</span><span class="lp-stat__src">Tous clients confondus</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="lp-sec" aria-labelledby="processus-title">
+  <div class="wrap">
+    <header class="lp-head">
+      <p class="eyebrow eyebrow--meta">// Processus</p>
+      <h2 class="lp-h2" id="processus-title">Notre processus de conception de site web</h2>
+    </header>
+    <ol class="lp-steps">
+      <li><h3 class="lp-h3">On jase de votre business</h3><p>Vos services, vos clients, vos zones, et ce que le site doit accomplir.</p></li>
+      <li><h3 class="lp-h3">Structure et design</h3><p>Le parcours du visiteur, puis le design. Vous voyez le site avant sa mise en ligne.</p></li>
+      <li><h3 class="lp-h3">Développement et SEO local</h3><p>Code propre et rapide, pages pensées pour la recherche locale.</p></li>
+      <li><h3 class="lp-h3">Mise en ligne et branchement</h3><p>Branché sur votre vidéo et vos campagnes, puis ajusté selon ce qui convertit.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="lp-sec" aria-labelledby="choix-title">
+  <div class="wrap">
+    <header class="lp-head">
+      <p class="eyebrow eyebrow--meta">// Sur mesure ou template</p>
+      <h2 class="lp-h2" id="choix-title">Refonte de site web sur mesure ou template prêt en 48&nbsp;h</h2>
+    </header>
+    <div class="lp-split">
+      <div class="lp-prose">
+        <p><strong>Le sur mesure</strong>, c'est pour un site unique, une refonte complète ou des fonctionnalités particulières.</p>
+        <p><strong>Le template</strong>, c'est un site web clé en main personnalisé à votre business, en ligne en 48&nbsp;h. Voyez nos <a href="/templates">templates de site web prêts en 48&nbsp;h</a>.</p>
+      </div>
+      <div class="lp-prose">
+        <p>Dans les deux cas, le site est la destination de votre pub. Un site web qui convertit, plus une bonne <a href="/publicite-meta-quebec">gestion de publicité Meta</a> et des <a href="/video-contenu-quebec">Reels et du contenu vidéo</a>&nbsp;: on transforme les vues en clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec" aria-labelledby="avis-title">
+  <div class="wrap">
+    <header class="lp-head">
+      <p class="eyebrow eyebrow--meta">// Avis Google</p>
+      <h2 class="lp-h2" id="avis-title">22 clients nous recommandent</h2>
+    </header>
+    <a class="lp-rating" href="https://share.google/SYOcRHtg5JeV8JL8f" target="_blank" rel="noopener"><span class="lp-rating__stars" aria-hidden="true">★★★★★</span>5/5 sur Google · 22 avis</a>
+    <div class="cards">
+      <article class="card"><div class="card__stars" aria-hidden="true">★★★★★</div><p class="card__txt">«&nbsp;Excellent service avec l'équipe de GNJ Média. Ils sont très professionnels, réactifs et prennent vraiment le temps de comprendre les besoins de l'entreprise.&nbsp;»</p><div class="card__who"><span class="gbadge" aria-hidden="true">G</span><span class="card__name">Store Mobile Québec</span></div></article>
+      <article class="card"><div class="card__stars" aria-hidden="true">★★★★★</div><p class="card__txt">«&nbsp;Les gars font un travail exceptionnel! Tout a été au dessus de mes attentes. Les résultats ont été incroyables! Un investissement à faire absolument avec eux!&nbsp;»</p><div class="card__who"><span class="gbadge" aria-hidden="true">G</span><span class="card__name">Shine Up Québec</span></div></article>
+      <article class="card"><div class="card__stars" aria-hidden="true">★★★★★</div><p class="card__txt">«&nbsp;GNJ Média fait un travail exceptionnel. Leur savoir-faire, leur efficacité et leur professionnalisme se voit à chaque production. Cette compagnie fait des vidéos sur les réseaux sociaux unique. Je les recommande sans hésiter.&nbsp;»</p><div class="card__who"><span class="gbadge" aria-hidden="true">G</span><span class="card__name">Jardin Paradis &amp; Accessoires</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec" aria-labelledby="faq-title">
+  <div class="wrap">
+    <header class="lp-head">
+      <p class="eyebrow eyebrow--meta">// FAQ</p>
+      <h2 class="lp-h2" id="faq-title">Questions fréquentes sur la création de site web</h2>
+    </header>
+    <div class="lp-faq">
+      <details><summary>Combien de temps prend la création d'un site web?</summary><div><p>Un template peut être en ligne en 48&nbsp;h. Un site sur mesure demande plus de temps&nbsp;; on vous donne un échéancier clair dès le départ.</p></div></details>
+      <details><summary>Est-ce que le SEO local est inclus?</summary><div><p>Oui. Chaque site est structuré pour la recherche locale à Québec, Beauport, Sainte-Foy et les environs.</p></div></details>
+      <details><summary>Est-ce que je peux faire mettre à jour mon site après la mise en ligne?</summary><div><p>Oui. On reste disponibles pour ajuster le contenu ou ajouter des pages.</p></div></details>
+      <details><summary>Qui s'occupe de l'hébergement?</summary><div><p>On met votre site en ligne sur une infrastructure rapide et on vous accompagne pour le domaine.</p></div></details>
+      <details><summary>Vous faites aussi la refonte de site web existant?</summary><div><p>Oui. On garde ce qui fonctionne et on rebâtit le reste autour de la conversion.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec" aria-labelledby="services-title">
+  <div class="wrap">
+    <header class="lp-head">
+      <p class="eyebrow eyebrow--meta">// Nos autres services</p>
+      <h2 class="lp-h2" id="services-title">Complétez votre site avec la vidéo et la pub</h2>
+    </header>
+    <ul class="lp-related">
+      <li><a href="/publicite-meta-quebec"><strong>Publicité Meta</strong><span>Publicité Facebook et Instagram qui envoie des leads vers votre site.</span><em>Voir le service →</em></a></li>
+      <li><a href="/video-contenu-quebec"><strong>Production vidéo</strong><span>Reels et vidéo pour réseaux sociaux tournés à Québec.</span><em>Voir le service →</em></a></li>
+      <li><a href="/templates"><strong>Templates de site web</strong><span>Sites clé en main, en ligne en 48&nbsp;h.</span><em>Voir les templates →</em></a></li>
+      <li><a href="/"><strong>GNJ Média</strong><span>Studio vidéo et pub Meta à Québec.</span><em>Découvrir le studio →</em></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="booking" aria-labelledby="cta-title">
+  <img class="ghost" src="/assets/img/logo-gnj.svg" width="500" height="500" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="wrap">
+    <div class="cta-final">
+      <h2 class="cta-final__title" id="cta-title">On s'en jase&nbsp;?</h2>
+      <p class="cta-final__sub">Création ou refonte&nbsp;: dites-nous où vous en êtes, on vous dit honnêtement quoi faire.</p>
+      <a class="btn btn--solid btn--xl" href="/?form=site-web&amp;source=lp-sites-web-cta#rdv">Parlez-nous de votre projet →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ====================== FOOTER ====================== -->
+<footer class="footer">
+  <div class="wrap footer__in">
+    <a class="brand" href="/" aria-label="GNJ Média, retour à l'accueil">
+      <img class="logo" src="/assets/img/logo-gnj.svg" width="32" height="32" alt="">
+      <span>GNJ MÉDIA</span>
+    </a>
+    <nav class="footer__links" aria-label="Pied de page">
+      <a href="/">Accueil</a>
+      <a href="/?form=general&amp;source=lp-sites-web-footer#rdv">Parlez-nous de votre projet</a>
+      <a href="mailto:contact@gnjmedia.ca">contact@gnjmedia.ca</a>
+    </nav>
+    <nav class="footer__services" aria-label="Nos services">
+      <a href="/sites-web-quebec" aria-current="page">Création de site web à Québec</a>
+      <a href="/publicite-meta-quebec">Publicité Facebook &amp; Instagram</a>
+      <a href="/video-contenu-quebec">Production vidéo &amp; Reels</a>
+      <a href="/templates">Templates de sites web</a>
+    </nav>
+    <nav class="footer__social" aria-label="Réseaux sociaux GNJ Média">
+      <a class="footer__social--fb" href="https://www.facebook.com/profile.php?id=61567107014382&amp;locale=fr_CA" target="_blank" rel="noopener" aria-label="GNJ Média sur Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+      </a>
+      <a class="footer__social--ig" href="https://www.instagram.com/gnj_media" target="_blank" rel="noopener" aria-label="GNJ Média sur Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+    </nav>
+    <p class="footer__tag">Publicité Meta · Contenu vidéo · Sites web · Applications</p>
+    <div class="footer__copy">© 2026 GNJ MÉDIA · Québec, QC</div>
+  </div>
+</footer>
+</body>
+</html>
