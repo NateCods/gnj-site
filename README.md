@@ -3,15 +3,22 @@
 Site corpo de GNJ Média — studio vidéo & publicité Meta au Québec. On transforme les vues en clients.
 
 ## Stack
-Vanilla HTML/CSS/JS — un seul `index.html`, tout inline. Zéro framework, zéro build. Déployé sur Cloudflare Pages.
+Vanilla HTML/CSS/JS, tout inline. Zéro framework, zéro build. Déployé sur Cloudflare Pages.
+
+- `index.html` — l'accueil (page principale, formulaire de demande).
+- Pages SEO, un fichier autonome chacune (Cloudflare sert `/sites-web-quebec` depuis `sites-web-quebec.html`) :
+  `sites-web-quebec.html`, `publicite-meta-quebec.html`, `video-contenu-quebec.html`, `templates.html`.
+  Leurs CTA pointent vers `/?form=<service>&source=<source>#rdv` : l'accueil ouvre le formulaire au chargement.
+- `assets/js/templates.js` — seule exception au « tout inline » : la liste des modèles, partagée entre la vue `#web` de l'accueil et `/templates`.
+- `sitemap.xml` + `robots.txt` — nouvelle page = l'ajouter au sitemap.
 
 ## Site
 [gnjmedia.ca](https://gnjmedia.ca)
 
 ## Ajouter un template (section Web, `#web`)
 
-Les cartes sont générées depuis le tableau `TEMPLATES` dans `index.html` (cherche `var TEMPLATES`).
-On reste dans un seul fichier, sans `fetch` : zéro build, ça marche aussi en ouvrant le fichier en local.
+Les cartes sont générées depuis le tableau `TEMPLATES` dans `assets/js/templates.js` — une seule source pour la vue `#web` de l'accueil ET la page `/templates`.
+Simple `<script src>`, sans `fetch` : zéro build, ça marche aussi en ouvrant le fichier en local.
 La carte « Plus de sites web à venir » est ajoutée automatiquement en dernier — rien à faire.
 
 ### 1. Ajouter une entrée
